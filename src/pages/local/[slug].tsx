@@ -14,8 +14,15 @@ import SEO from '../../components/SEO';
 import FAQ from '../../components/FAQ';
 import LocalBusinessSchema from '../../components/LocalBusinessSchema';
 import { trackWhatsAppClick } from '../../lib/analytics';
+import LocalHydraulicServiceLanding from '../../components/LocalHydraulicServiceLanding';
+import { paginasHidraulicaLocais, type LocalHydraulicContent } from '../../lib/conteudo-hidraulica-local';
 
-interface LocalPageProps {
+interface PriorityLocalPageProps {
+  priorityContent: LocalHydraulicContent;
+}
+
+interface StandardLocalPageProps {
+  priorityContent?: never;
   servico: string;
   servicoNome: string;
   servicoBase: string;
@@ -27,22 +34,35 @@ interface LocalPageProps {
   description: string;
 }
 
+type LocalPageProps = PriorityLocalPageProps | StandardLocalPageProps;
 
 
-export default function LocalPage({ servico, servicoNome, servicoBase, localidade, localidadeNome, uf, foco, title, description }: LocalPageProps) {
+
+export default function LocalPage(props: LocalPageProps) {
   const router = useRouter();
+  const standardProps = props.priorityContent ? null : props;
+  const servico = standardProps?.servico;
+  const localidade = standardProps?.localidade;
   const isHydraulic = servico === 'manutencao-hidraulica';
-  const regionalContext = foco.replace(/^Atendimento em /, '');
 
   useEffect(() => {
+    if (!standardProps) return;
+
     // Se o slug na URL for diferente do slug canônico (ex: slug antigo), redireciona
     const currentSlug = router.query.slug as string;
-    const canonicalSlug = `${servico}-${localidade}`;
+    const canonicalSlug = `${standardProps.servico}-${standardProps.localidade}`;
     
     if (currentSlug && currentSlug !== canonicalSlug) {
       router.replace(`/local/${canonicalSlug}`);
     }
-  }, [router, servico, localidade]);
+  }, [router, standardProps]);
+
+  if (props.priorityContent) {
+    return <LocalHydraulicServiceLanding content={props.priorityContent} />;
+  }
+
+  const { servicoNome, servicoBase, localidadeNome, uf, foco, title, description } = props;
+  const regionalContext = foco.replace(/^Atendimento em /, '');
 
   return (
     <>
@@ -117,7 +137,7 @@ export default function LocalPage({ servico, servicoNome, servicoBase, localidad
                 transition={{ duration: 0.6 }}
               >
                 <h2 className="text-3xl font-bold mb-6 text-gray-900 dark:text-white">
-                  {servicoNome} em {localidadeNome} - Atendimento Rápido e Profissional
+                  {servicoNome} em {localidadeNome}
                 </h2>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
@@ -150,7 +170,7 @@ export default function LocalPage({ servico, servicoNome, servicoBase, localidad
                     <div>
                       <h3 className="font-bold text-lg mb-2 text-gray-900 dark:text-white">Atendimento Local</h3>
                   <p className="text-gray-600 dark:text-gray-400">
-                    Equipe disponível para atendimento rápido em {localidadeNome} e região. Foco de Atendimento: <strong>{foco}</strong>.
+                        Solicitações para {localidadeNome} e região, com foco de atendimento em <strong>{foco}</strong>.
                   </p>
                     </div>
                   </div>
@@ -178,9 +198,9 @@ export default function LocalPage({ servico, servicoNome, servicoBase, localidad
                   <div className="flex gap-3">
                     <CheckCircle className="w-6 h-6 text-green-500 flex-shrink-0 mt-1" />
                     <div>
-                      <h3 className="font-bold text-lg mb-2 text-gray-900 dark:text-white">Garantia dos Serviços</h3>
+                        <h3 className="font-bold text-lg mb-2 text-gray-900 dark:text-white">Escopo confirmado</h3>
                       <p className="text-gray-600 dark:text-gray-400">
-                        Condições, materiais e eventual garantia são informados conforme o serviço e o orçamento aprovado.
+                        Escopo, materiais, prazo e condições do serviço são informados conforme o diagnóstico e o orçamento aprovado.
                       </p>
                     </div>
                   </div>
@@ -226,11 +246,11 @@ export default function LocalPage({ servico, servicoNome, servicoBase, localidad
                     href={getLocalityWhatsAppUrl(localidadeNome, servicoNome)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackWhatsAppClick({ placement: 'locality_page', service: servicoNome, locality: localidadeNome, label: 'Acionar Manutenção 24h' })}
+                    onClick={() => trackWhatsAppClick({ placement: 'locality_page', service: servicoNome, locality: localidadeNome, label: 'Solicitar manutenção' })}
                     className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-semibold hover:underline"
                   >
                     <Phone className="w-5 h-5" />
-                    Acionar Manutenção 24h em {localidadeNome}
+                    Solicitar manutenção em {localidadeNome}
                   </a>
                 </div>
               </motion.div>
@@ -276,7 +296,7 @@ export default function LocalPage({ servico, servicoNome, servicoBase, localidad
             },
             {
               question: `Como solicitar um orçamento para ${servicoBase} em ${localidadeNome}?`,
-              answer: `Você pode solicitar um orçamento gratuito clicando no botão do WhatsApp em nosso site. Atendemos ${localidadeNome} com foco em ${foco}, oferecendo transparência e o melhor custo-benefício.`
+              answer: `Você pode solicitar uma avaliação clicando no botão do WhatsApp em nosso site. A solicitação para ${localidadeNome} é analisada conforme ${foco} e a disponibilidade da equipe.`
             }
           ]}
         />
@@ -330,6 +350,14 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
   }
 
+  for (const content of paginasHidraulicaLocais) {
+    paths.push({
+      params: {
+        slug: content.path.replace('/local/', ''),
+      },
+    });
+  }
+
   return {
     paths,
     fallback: false,
@@ -338,6 +366,14 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
   const slug = params?.slug as string;
+  const priorityContent = paginasHidraulicaLocais.find((content) => content.path === `/local/${slug}`);
+
+  if (priorityContent) {
+    return {
+      props: { priorityContent },
+    };
+  }
+
   const parts = slug.split('-');
   
   // Encontrar onde termina o serviço e começa a localidade

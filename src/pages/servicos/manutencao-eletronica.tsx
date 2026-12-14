@@ -5,14 +5,14 @@ import Breadcrumbs from '../../components/Breadcrumbs';
 import Footer from '../../components/Footer';
 import { motion } from 'framer-motion';
 import { Cpu, CheckCircle, Wrench, Zap, Settings } from 'lucide-react';
-import { ExpressQuoteCta, UrgentMaintenanceCta, MedicalEngineeringCta } from '../../components/cro/WhatsAppCta';
+import { ExpressQuoteCta, UrgentMaintenanceCta } from '../../components/cro/WhatsAppCta';
 
 export default function ManutencaoEletronica() {
   return (
     <>
       <SEO
-        title="Manutenção em Equipamentos de Engenharia Clínica | CNSOUSATEC"
-        description="Suporte técnico para placas, automação e equipamentos médico-hospitalares em Brasília e DF. Especialistas B2B em engenharia clínica. Solicite atendimento agora."
+        title="Manutenção Eletrônica em Brasília e no DF | CNSOUSATEC"
+        description="Manutenção eletrônica, reparo de placas, automação e sistemas de controle em Brasília e no Distrito Federal. Solicite uma avaliação pelo WhatsApp."
         canonical="https://www.cnsousatec.com.br/servicos/manutencao-eletronica"
       />
       <ServiceSchema 
@@ -50,7 +50,6 @@ export default function ManutencaoEletronica() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <ExpressQuoteCta />
-                <MedicalEngineeringCta />
               </div>
             </motion.div>
           </div>
@@ -235,7 +234,6 @@ export default function ManutencaoEletronica() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <UrgentMaintenanceCta />
-                <MedicalEngineeringCta />
               </div>
             </motion.div>
           </div>

@@ -70,15 +70,6 @@
   background: #b91c1c;
 }
 
-.cns-whatsapp-cta--medical {
-  background: #075985;
-  box-shadow: 0 0.5rem 1.25rem rgba(7, 89, 133, 0.22);
-}
-
-.cns-whatsapp-cta--medical:hover {
-  background: #0c4a6e;
-}
-
 .cns-whatsapp-icon-button {
   width: 3.25rem;
   min-width: 3.25rem;

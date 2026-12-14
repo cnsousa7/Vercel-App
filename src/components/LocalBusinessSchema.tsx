@@ -31,13 +31,6 @@ const headquartersAddress = {
   addressCountry: 'BR',
 };
 
-const openingHoursSpecification = {
-  '@type': 'OpeningHoursSpecification',
-  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-  opens: '00:00',
-  closes: '23:59',
-};
-
 function safeJsonLd(value: unknown) {
   return JSON.stringify(value).replace(/</g, '\\u003c');
 }
@@ -82,13 +75,13 @@ export default function LocalBusinessSchema({
 
   const business: Record<string, unknown> = {
     '@type': ['LocalBusiness', 'ProfessionalService'],
+    inLanguage: 'pt-BR',
     '@id': localBusinessId,
     name: displayName,
     alternateName: ['Cnsousatec', 'CNSOUSATEC Brasília', 'CNSOUSATEC Manutenção'],
-    description: description || 'Serviços especializados de manutenção elétrica, eletrônica, hidráulica e engenharia clínica em Brasília, Distrito Federal e Entorno.',
+    description: description || 'Serviços especializados de manutenção elétrica, eletrônica e hidráulica em Brasília, Distrito Federal e Entorno.',
     url: canonicalUrl,
     telephone: `+${WHATSAPP_NUMBER}`,
-    email: 'Cnsousatec@gmail.com',
     logo: logoUrl,
     image: logoUrl,
     priceRange: '$$',
@@ -96,7 +89,6 @@ export default function LocalBusinessSchema({
     branchOf: { '@id': organizationId },
     areaServed,
     serviceArea: areaServed,
-    openingHoursSpecification: [openingHoursSpecification],
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: `+${WHATSAPP_NUMBER}`,
@@ -121,7 +113,6 @@ export default function LocalBusinessSchema({
       'Manutenção elétrica',
       'Manutenção hidráulica',
       'Manutenção eletrônica',
-      'Engenharia clínica',
     ],
     mainEntityOfPage: canonicalUrl,
   };
@@ -159,6 +150,7 @@ export default function LocalBusinessSchema({
     '@graph': [
       {
         '@type': 'Organization',
+        inLanguage: 'pt-BR',
         '@id': organizationId,
         name: 'CNSOUSATEC',
         legalName: 'CNSOUSATEC',
@@ -166,13 +158,12 @@ export default function LocalBusinessSchema({
         logo: logoUrl,
         image: logoUrl,
         telephone: `+${WHATSAPP_NUMBER}`,
-        email: 'Cnsousatec@gmail.com',
         sameAs: socialProfiles,
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: `+${WHATSAPP_NUMBER}`,
           contactType: 'customer service',
-          availableLanguage: ['Portuguese'],
+          availableLanguage: ['pt-BR'],
         },
       },
       business,

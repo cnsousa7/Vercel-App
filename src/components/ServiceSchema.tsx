@@ -12,12 +12,6 @@ const organizationId = `${siteUrl}/#organization`;
 const businessId = `${siteUrl}/#local-business`;
 const logoUrl = `${siteUrl}/CNSOUSATEC-logo-restored.png`;
 
-const serviceAreaDescription = [
-  { '@type': 'AdministrativeArea', name: 'Distrito Federal' },
-  { '@type': 'AdministrativeArea', name: 'Entorno do Distrito Federal' },
-  { '@type': 'City', name: 'Águas Lindas - GO' },
-];
-
 function safeJsonLd(value: unknown) {
   return JSON.stringify(value).replace(/</g, '\\u003c');
 }
@@ -37,13 +31,13 @@ export default function ServiceSchema({
     '@graph': [
       {
         '@type': 'Organization',
+        inLanguage: 'pt-BR',
         '@id': organizationId,
         name: 'CNSOUSATEC',
         legalName: 'CNSOUSATEC',
         url: siteUrl,
         logo: logoUrl,
         telephone: '+5561992743428',
-        email: 'Cnsousatec@gmail.com',
         sameAs: [
           'https://facebook.com/cnsousatec',
           'https://instagram.com/cnsousatec',
@@ -52,6 +46,7 @@ export default function ServiceSchema({
       },
       {
         '@type': ['LocalBusiness', 'ProfessionalService'],
+        inLanguage: 'pt-BR',
         '@id': businessId,
         name: 'CNSOUSATEC - Manutenção Profissional',
         url: siteUrl,
@@ -70,20 +65,18 @@ export default function ServiceSchema({
           latitude: -15.7939,
           longitude: -47.8828,
         },
-        areaServed: serviceAreaDescription,
+        areaServed: listedAreas.map((area) => ({ '@type': 'Place', name: area })),
       },
       {
         '@type': 'Service',
+        inLanguage: 'pt-BR',
         '@id': `${serviceUrl}#service`,
         name,
         description,
         url: serviceUrl,
         serviceType,
         provider: { '@id': businessId },
-        areaServed: [
-          ...serviceAreaDescription,
-          ...listedAreas.map((area) => ({ '@type': 'Place', name: area })),
-        ],
+        areaServed: listedAreas.map((area) => ({ '@type': 'Place', name: area })),
         availableChannel: {
           '@type': 'ServiceChannel',
           serviceUrl: 'https://wa.me/5561992743428',
@@ -91,7 +84,7 @@ export default function ServiceSchema({
             '@type': 'ContactPoint',
             telephone: '+5561992743428',
             contactType: 'customer service',
-            availableLanguage: ['Portuguese'],
+            availableLanguage: ['pt-BR'],
           },
         },
         offers: {

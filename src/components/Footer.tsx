@@ -1,8 +1,17 @@
 import Link from 'next/link';
-import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react';
+import { Phone, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react';
 import Image from 'next/image';
-import { localidades } from '../lib/localidades';
-import { RegionAccordion } from './cro/RegionAccordion';
+
+const priorityRegionLinks = [
+  { name: 'Encanador em Taguatinga', href: '/local/encanador-taguatinga' },
+  { name: 'Encanador no Guará', href: '/local/encanador-guara' },
+  { name: 'Encanador em Águas Claras', href: '/local/encanador-aguas-claras' },
+  { name: 'Encanador no Plano Piloto', href: '/local/encanador-plano-piloto' },
+  { name: 'Manutenção hidráulica em Taguatinga', href: '/local/manutencao-hidraulica-taguatinga-centro' },
+  { name: 'Manutenção hidráulica no Guará', href: '/local/manutencao-hidraulica-guara' },
+  { name: 'Manutenção hidráulica em Águas Claras', href: '/local/manutencao-hidraulica-aguas-claras-sul' },
+  { name: 'Manutenção hidráulica no Plano Piloto', href: '/local/manutencao-hidraulica-plano-piloto' },
+];
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -17,7 +26,7 @@ export default function Footer() {
               <div className="relative w-8 h-8 overflow-hidden rounded-full border border-blue-600">
                 <Image
                   src="/CNSOUSATEC-mark.webp"
-                  alt="Cnsousatec logo"
+                  alt="Logo da Cnsousatec"
                   width={32}
                   height={32}
                   sizes="32px"
@@ -160,10 +169,6 @@ export default function Footer() {
                 <span>(61) 99274-3428</span>
               </li>
               <li className="flex items-start gap-2 text-gray-600 dark:text-gray-400">
-                <Mail className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                <span>Cnsousatec@gmail.com</span>
-              </li>
-              <li className="flex items-start gap-2 text-gray-600 dark:text-gray-400">
                 <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" />
                 <span>Brasília - DF</span>
               </li>
@@ -171,25 +176,28 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Regiões Atendidas - SEO Internal Linking */}
+        {/* Links regionais prioritários, sem repetir centenas de localidades */}
         <div className="border-t border-gray-200 dark:border-gray-800 mt-12 pt-8">
-          <div className="max-w-4xl mx-auto space-y-4">
-            <RegionAccordion 
-              title="Regiões Atendidas - Manutenção Elétrica"
-              regions={localidades.map(l => ({ name: l.nome, href: `/local/manutencao-eletrica-${l.slug}` }))}
-            />
-            <RegionAccordion 
-              title="Regiões Atendidas - Manutenção Hidráulica"
-              regions={localidades.map(l => ({ name: l.nome, href: `/local/manutencao-hidraulica-${l.slug}` }))}
-            />
-            <RegionAccordion 
-              title="Regiões Atendidas - Manutenção Eletrônica"
-              regions={localidades.map(l => ({ name: l.nome, href: `/local/manutencao-eletronica-${l.slug}` }))}
-            />
+          <div className="max-w-4xl mx-auto">
+            <h3 className="text-xl font-bold mb-3 text-center">Atendimento por região</h3>
+            <p className="text-center text-sm text-gray-600 dark:text-gray-400 mb-5">
+              Consulte as páginas prioritárias por especialidade e região. A disponibilidade é confirmada pela equipe.
+            </p>
+            <nav aria-label="Páginas regionais prioritárias">
+              <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 text-sm">
+                {priorityRegionLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-blue-700 dark:text-blue-300 hover:underline">
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
-          
+
           <p className="text-center text-xs text-gray-600 dark:text-gray-400 mt-10">
-            Atendimento técnico especializado 24h em todas as regiões administrativas do Distrito Federal e entorno de Goiás.
+            Atendimento técnico para as regiões administrativas do Distrito Federal e localidades do entorno, conforme a disponibilidade da equipe.
           </p>
         </div>
 

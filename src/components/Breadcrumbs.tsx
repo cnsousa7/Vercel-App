@@ -33,7 +33,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
   };
 
   return (
-    <nav className="flex py-4 text-gray-500 text-sm overflow-x-auto whitespace-nowrap" aria-label="Breadcrumb">
+    <nav className="flex py-4 text-gray-500 text-sm overflow-x-auto whitespace-nowrap" aria-label="Navegação estrutural">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

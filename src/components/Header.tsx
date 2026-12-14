@@ -36,7 +36,7 @@ export default function Header() {
             <div className="relative w-10 h-10 overflow-hidden rounded-full border-2 border-blue-600">
               <Image
                 src="/CNSOUSATEC-mark.webp"
-                alt="Cnsousatec logo"
+                alt="Logo da Cnsousatec"
                 width={40}
                 height={40}
                 sizes="40px"
@@ -102,7 +102,7 @@ export default function Header() {
             <button
               onClick={toggleTheme}
               className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-              aria-label="Toggle dark mode"
+              aria-label="Alternar modo escuro"
             >
               {!mounted ? (
                 <div className="w-5 h-5" />
@@ -137,7 +137,7 @@ export default function Header() {
             <button
               onClick={toggleTheme}
               className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800"
-              aria-label="Toggle dark mode"
+              aria-label="Alternar modo escuro"
             >
               {!mounted ? (
                 <div className="w-5 h-5" />

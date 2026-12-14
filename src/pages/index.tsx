@@ -1,5 +1,5 @@
-import { CheckCircle2, Phone, Mail, MapPin } from 'lucide-react';
-import { UrgentMaintenanceCta, ExpressQuoteCta, MedicalEngineeringCta } from '../components/cro/WhatsAppCta';
+import { CheckCircle2, Phone, MapPin } from 'lucide-react';
+import { UrgentMaintenanceCta, ExpressQuoteCta } from '../components/cro/WhatsAppCta';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Testimonials from '../components/Testimonials';
@@ -10,12 +10,8 @@ import FAQ from '../components/FAQ';
 
 const conversionFaq = [
   {
-    question: 'A CNSOUSATEC atende emergências 24 horas?',
-    answer: 'Sim. A CNSOUSATEC atende emergências elétricas e hidráulicas 24 horas em Brasília, no Distrito Federal e no Entorno, com triagem rápida pelo WhatsApp e encaminhamento para a equipe técnica.',
-  },
-  {
-    question: 'Fazem manutenção em equipamentos médico-hospitalares?',
-    answer: 'Sim. Nossa equipe oferece suporte técnico especializado em engenharia clínica e manutenção de equipamentos médico-hospitalares, com atendimento para empresas, clínicas e hospitais.',
+    question: 'A CNSOUSATEC atende chamados urgentes?',
+    answer: 'A equipe pode avaliar chamados urgentes de elétrica e hidráulica conforme a disponibilidade. Envie uma mensagem pelo WhatsApp com a cidade, o tipo de problema e algumas fotos para confirmar o atendimento.',
   },
   {
     question: 'Vocês atendem em quais regiões?',
@@ -27,8 +23,8 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <SEO
-        title="Emergência Elétrica e Hidráulica 24h no DF | Atendimento Rápido | CNSOUSATEC"
-        description="CNSOUSATEC: manutenção elétrica, hidráulica, eletrônica e engenharia clínica 24h em Brasília, DF e Entorno. Especialistas e orçamento expresso. Ligue agora."
+        title="Manutenção Elétrica, Hidráulica e Eletrônica em Brasília e no DF | CNSOUSATEC"
+        description="Manutenção elétrica, hidráulica e eletrônica para residências, comércios, condomínios e empresas em Brasília e no Distrito Federal. Solicite orientação pelo WhatsApp."
         canonical="https://www.cnsousatec.com.br"
       />
 
@@ -41,15 +37,14 @@ export default function Home() {
           <div className="container mx-auto px-4 relative z-10">
             <div className="cns-hero__content mx-auto text-center text-white">
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
-                Manutenção Profissional para seu Negócio
+                Manutenção técnica para residências, comércios e empresas
               </h1>
               <p className="text-xl md:text-2xl mb-10 text-blue-100 dark:text-blue-200">
-                Especialistas em elétrica, eletrônica, hidráulica e engenharia clínica no Distrito Federal
+                Serviços elétricos, hidráulicos e eletrônicos em Brasília e no Distrito Federal
               </p>
               <div className="cns-hero__cta-row justify-center">
                 <UrgentMaintenanceCta />
                 <ExpressQuoteCta />
-                <MedicalEngineeringCta />
               </div>
             </div>
           </div>
@@ -69,11 +64,11 @@ export default function Home() {
                 <h2 className="text-3xl md:text-4xl font-bold mb-6 text-gray-900 dark:text-white">Por que escolher a Cnsousatec?</h2>
                 <div className="space-y-4">
                   {[
-                    "Equipe técnica altamente qualificada",
-                    "Atendimento rápido e personalizado",
-                    "Garantia em todos os serviços prestados",
-                    "Equipamentos de última geração",
-                    "Preços competitivos e transparência"
+                    "Atendimento para residências, comércios, condomínios e empresas",
+                    "Orientação inicial pelo WhatsApp e telefone",
+                    "Avaliação conforme o tipo de problema",
+                    "Orçamento definido de acordo com o escopo",
+                    "Serviços organizados por especialidade"
                   ].map((item, index) => (
                     <div key={index} className="flex items-center gap-3">
                       <CheckCircle2 className="w-6 h-6 text-green-500 flex-shrink-0" />
@@ -85,7 +80,7 @@ export default function Home() {
               <div className="md:w-1/2 bg-blue-50 dark:bg-gray-800 p-8 rounded-2xl border border-blue-100 dark:border-gray-700">
                 <h3 className="text-2xl font-bold mb-4 text-blue-900 dark:text-blue-100">Solicite uma Visita Técnica</h3>
                 <p className="text-blue-800 dark:text-blue-200 mb-6">
-                  Nossos especialistas estão prontos para avaliar sua necessidade e propor a melhor solução.
+                  Envie os detalhes do problema para avaliarmos a necessidade e orientarmos os próximos passos.
                 </p>
                 <UrgentMaintenanceCta className="w-full" />
               </div>
@@ -122,7 +117,6 @@ export default function Home() {
                   <div className="space-y-6">
                     {[
                       { icon: <Phone className="w-6 h-6" />, text: "(61) 99274-3428", label: "Telefone" },
-                      { icon: <Mail className="w-6 h-6" />, text: "Cnsousatec@gmail.com", label: "E-mail" },
                       { icon: <MapPin className="w-6 h-6" />, text: "Brasília - DF", label: "Localização" }
                     ].map((item, i) => (
                       <div
@@ -151,7 +145,7 @@ export default function Home() {
                     Prefere um atendimento instantâneo? Clique no botão abaixo e fale diretamente com nossa equipe técnica pelo WhatsApp.
                   </p>
                   <ExpressQuoteCta className="w-full py-6 rounded-3xl text-xl shadow-2xl shadow-green-500/30" />
-                  <p className="text-center mt-8 text-sm text-gray-500 dark:text-gray-400">⚡ Resposta média em menos de 15 minutos</p>
+                  <p className="text-center mt-8 text-sm text-gray-500 dark:text-gray-400">Envie a cidade, o tipo de serviço e, se possível, fotos do problema.</p>
                 </div>
               </div>
             </div>

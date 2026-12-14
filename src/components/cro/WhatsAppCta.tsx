@@ -2,7 +2,6 @@ import type { AnchorHTMLAttributes, MouseEventHandler, ReactNode } from "react";
 import { trackWhatsAppClick } from "../../lib/analytics";
 import {
   getGeneralWhatsAppUrl,
-  getMedicalWhatsAppUrl,
   getUrgentWhatsAppUrl,
   getWhatsAppUrl,
   type WhatsAppIconProps,
@@ -83,7 +82,7 @@ export function UrgentMaintenanceCta({ className = "" }: { className?: string })
       className={`cns-whatsapp-cta--urgent ${className}`.trim()}
       href={getUrgentWhatsAppUrl()}
     >
-      Acionar Manutenção 24h
+      Solicitar suporte técnico
     </WhatsAppCta>
   );
 }
@@ -91,15 +90,7 @@ export function UrgentMaintenanceCta({ className = "" }: { className?: string })
 export function ExpressQuoteCta({ className = "" }: { className?: string }) {
   return (
     <WhatsAppCta className={className} href={getGeneralWhatsAppUrl()}>
-      Solicitar Orçamento Expresso
-    </WhatsAppCta>
-  );
-}
-
-export function MedicalEngineeringCta({ className = "" }: { className?: string }) {
-  return (
-    <WhatsAppCta className={`cns-whatsapp-cta--medical ${className}`.trim()} href={getMedicalWhatsAppUrl()}>
-      Suporte para Equipamentos Médicos
+      Solicitar orçamento
     </WhatsAppCta>
   );
 }

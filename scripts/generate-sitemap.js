@@ -4,32 +4,6 @@ const path = require('path');
 
 const baseUrl = 'https://www.cnsousatec.com.br';
 
-function getLocalidadesFromTS() {
-  const tsPath = path.join(__dirname, '../src/lib/localidades.ts');
-  const content = fs.readFileSync(tsPath, 'utf8');
-  const slugRegex = /slug:\s*'([^']+)'/g;
-  const slugs = [];
-  let match;
-
-  while ((match = slugRegex.exec(content)) !== null) {
-    slugs.push(match[1]);
-  }
-
-  return [...new Set(slugs)];
-}
-
-const servicos = [
-  'manutencao-eletrica',
-  'manutencao-eletronica',
-  'manutencao-hidraulica',
-];
-const localidades = getLocalidadesFromTS();
-
-if (localidades.length === 0) {
-  console.error('❌ Erro: Nenhuma localidade encontrada no arquivo localidades.ts');
-  process.exit(1);
-}
-
 const staticUrls = [
   '',
   '/servicos/manutencao-eletrica',
@@ -42,10 +16,18 @@ const staticUrls = [
   '/servicos/manutencao-hidraulica-predial',
 ];
 
-const localUrls = servicos.flatMap((servico) =>
-  localidades.map((localidade) => `/local/${servico}-${localidade}`),
-);
-const allUrls = [...new Set([...staticUrls, ...localUrls])];
+const priorityLocalUrls = [
+  '/local/encanador-taguatinga',
+  '/local/encanador-guara',
+  '/local/encanador-aguas-claras',
+  '/local/encanador-plano-piloto',
+  '/local/manutencao-hidraulica-taguatinga-centro',
+  '/local/manutencao-hidraulica-guara',
+  '/local/manutencao-hidraulica-aguas-claras-sul',
+  '/local/manutencao-hidraulica-plano-piloto',
+];
+
+const allUrls = [...new Set([...staticUrls, ...priorityLocalUrls])];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -60,4 +42,4 @@ if (!fs.existsSync(publicDir)) {
 
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemap);
 console.log(`✅ Sitemap canônico gerado em public/sitemap.xml (${allUrls.length} URLs)`);
-console.log(`📍 Total de localidades processadas: ${localidades.length}`);
+console.log(`📍 URLs locais prioritárias processadas: ${priorityLocalUrls.length}`);

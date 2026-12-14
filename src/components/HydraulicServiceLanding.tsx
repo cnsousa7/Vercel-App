@@ -31,6 +31,19 @@ const relatedPages = [
   { href: '/servicos/manutencao-hidraulica-predial', label: 'Manutenção hidráulica predial' },
 ];
 
+const hydraulicServiceAreas = [
+  'Brasília - DF',
+  'Guará',
+  'Taguatinga',
+  'Águas Claras',
+  'Plano Piloto',
+  'Asa Sul',
+  'Asa Norte',
+  'Octogonal',
+];
+
+const hydraulicServiceAreasText = 'Brasília - DF, incluindo Guará, Taguatinga, Águas Claras, Plano Piloto, Asa Sul, Asa Norte e Octogonal';
+
 const ctaCopy: Record<string, { primary: string; secondary: string; phone: string }> = {
   encanador: {
     primary: 'Falar com um encanador',
@@ -86,8 +99,8 @@ export default function HydraulicServiceLanding({
         serviceSlug={canonical.split('/').pop()}
         canonicalUrl={canonical}
         description={description}
-        serviceType="Plumbing Service"
-        areaServed={['Brasília', 'Distrito Federal', 'Entorno do Distrito Federal', 'Águas Lindas de Goiás']}
+        serviceType="Serviço hidráulico"
+        areaServed={hydraulicServiceAreas}
       />
 
       <Header />
@@ -104,6 +117,9 @@ export default function HydraulicServiceLanding({
               </div>
               <h1 className="text-4xl md:text-5xl font-bold mb-6">{heading}</h1>
               <p className="text-xl text-cyan-100 mb-8">{intro}</p>
+              <p className="text-sm md:text-base text-cyan-100/90 mb-8">
+                Atendimento hidráulico em {hydraulicServiceAreasText}. Informe a região, o tipo de imóvel e o problema para verificar a disponibilidade.
+              </p>
               <CustomWhatsAppCta message={whatsappMessage} service={serviceKey} placement="hydraulic_landing_hero">
                 {copy.primary}
               </CustomWhatsAppCta>
@@ -137,7 +153,7 @@ export default function HydraulicServiceLanding({
                   <div>
                     <h2 className="text-2xl font-bold mb-3 text-gray-900 dark:text-white">Fale sobre o seu problema</h2>
                     <p className="text-gray-700 dark:text-gray-300 mb-5">
-                      Informe a região, o tipo de problema e, se possível, quando ele começou. A equipe poderá avaliar as informações e confirmar a disponibilidade do atendimento.
+                      Informe a região de atendimento ({hydraulicServiceAreasText}), o tipo de imóvel, o problema observado e, se possível, quando ele começou. A equipe poderá avaliar as informações e confirmar a disponibilidade do atendimento.
                     </p>
                     <CustomWhatsAppCta message={whatsappMessage} service={serviceKey} placement="hydraulic_landing_mid">
                       {copy.secondary}

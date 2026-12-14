@@ -33,11 +33,6 @@ const serviceOptions = [
     label: 'Hidráulica',
     description: 'Vazamentos, pressão, registros, bombas e tubulações.',
   },
-  {
-    id: 'eletronica',
-    label: 'Engenharia clínica',
-    description: 'Equipamentos médico-hospitalares e suporte técnico especializado.',
-  },
 ] as const;
 
 const locationOptions = [

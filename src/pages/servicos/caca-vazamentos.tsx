@@ -3,11 +3,11 @@ import HydraulicServiceLanding from '../../components/HydraulicServiceLanding';
 export default function CacaVazamentosPage() {
   return (
     <HydraulicServiceLanding
-      title="Caça-Vazamentos em Brasília | Avaliação de Vazamentos | CNSOUSATEC"
-      description="Serviço de caça-vazamentos em Brasília e no Entorno para investigar sinais de umidade, consumo anormal e vazamentos ocultos. Envie os detalhes pelo WhatsApp."
+      title="Caça-vazamentos em Brasília - DF | CNSOUSATEC"
+      description="Caça-vazamentos em Brasília - DF, Guará, Taguatinga, Águas Claras, Plano Piloto, Asa Sul, Asa Norte e Octogonal para investigar vazamentos."
       canonical="https://www.cnsousatec.com.br/servicos/caca-vazamentos"
-      heading="Caça-vazamentos em Brasília e no Entorno"
-      intro="Investigação de sinais de vazamento em imóveis residenciais, comerciais e condomínios, com avaliação conforme o caso informado."
+      heading="Caça-vazamentos em Brasília - DF e regiões atendidas"
+      intro="Investigação de sinais de vazamento em imóveis residenciais, comerciais e condomínios de Brasília - DF, incluindo Guará, Taguatinga, Águas Claras, Plano Piloto, Asa Sul, Asa Norte e Octogonal, conforme o caso informado."
       services={[
         'Investigação de manchas, umidade e infiltrações relacionadas à hidráulica',
         'Avaliação de consumo de água acima do esperado',
@@ -21,7 +21,7 @@ export default function CacaVazamentosPage() {
         'Antes de solicitar a avaliação, observe onde apareceram manchas, se o hidrômetro continua registrando consumo com os pontos fechados e se há alteração de pressão. Essas informações ajudam a equipe a entender o cenário inicial.',
         'Envie a região e uma descrição objetiva do problema pelo WhatsApp. Fotos podem ajudar na triagem, mas não substituem a avaliação do local quando ela for necessária.',
       ]}
-      whatsappMessage="Olá! Preciso investigar um possível vazamento em Brasília ou no Entorno. A região é: ____. Notei: ____. Gostaria de verificar a disponibilidade de uma avaliação."
+      whatsappMessage="Olá! Preciso investigar um possível vazamento em Brasília - DF. Minha região (Guará, Taguatinga, Águas Claras, Plano Piloto, Asa Sul, Asa Norte ou Octogonal) é: ____. Notei: ____. Gostaria de verificar a disponibilidade de uma avaliação."
       serviceKey="caca-vazamentos"
       faqs={[
         { question: 'Quais sinais podem indicar um vazamento?', answer: 'Manchas de umidade, consumo anormal, cheiro de mofo, ruídos nas tubulações e queda de pressão são sinais que merecem avaliação.' },

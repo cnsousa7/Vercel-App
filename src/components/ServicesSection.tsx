@@ -13,8 +13,8 @@ export default function ServicesSection({ uf = 'DF' }: ServicesSectionProps) {
     {
       title: "Manutenção Elétrica",
       desc: isDF 
-        ? "Instalações de alto padrão, projetos luminotécnicos e manutenção preventiva rigorosa para residências e empresas."
-        : "Reparos rápidos, instalações seguras e manutenção elétrica essencial com o melhor custo da região.",
+        ? "Instalações, reparos e manutenção preventiva para residências, comércios, condomínios e empresas."
+        : "Reparos, instalações e manutenção elétrica para imóveis residenciais e comerciais.",
       icon: <Zap className="w-8 h-8 text-blue-600" />,
       link: "/servicos/manutencao-eletrica",
       image: "/optimized/images/eletrica.webp"
@@ -46,8 +46,8 @@ export default function ServicesSection({ uf = 'DF' }: ServicesSectionProps) {
           <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900 dark:text-white">Nossos Serviços</h2>
           <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto text-lg">
             {isDF 
-              ? "Soluções premium e suporte técnico especializado para quem exige o máximo em qualidade e segurança."
-              : "Serviços essenciais com agilidade e economia para garantir o funcionamento do seu imóvel ou negócio."}
+              ? "Serviços organizados por especialidade para residências, comércios, condomínios e empresas do Distrito Federal."
+              : "Serviços de manutenção para imóveis residenciais e comerciais, conforme a necessidade de cada cliente."}
           </p>
         </div>
 
