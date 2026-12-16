@@ -2,15 +2,43 @@ import Link from 'next/link';
 import { Phone, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react';
 import Image from 'next/image';
 
-const priorityRegionLinks = [
-  { name: 'Encanador em Taguatinga', href: '/local/encanador-taguatinga' },
-  { name: 'Encanador no Guará', href: '/local/encanador-guara' },
-  { name: 'Encanador em Águas Claras', href: '/local/encanador-aguas-claras' },
-  { name: 'Encanador no Plano Piloto', href: '/local/encanador-plano-piloto' },
-  { name: 'Manutenção hidráulica em Taguatinga', href: '/local/manutencao-hidraulica-taguatinga-centro' },
-  { name: 'Manutenção hidráulica no Guará', href: '/local/manutencao-hidraulica-guara' },
-  { name: 'Manutenção hidráulica em Águas Claras', href: '/local/manutencao-hidraulica-aguas-claras-sul' },
-  { name: 'Manutenção hidráulica no Plano Piloto', href: '/local/manutencao-hidraulica-plano-piloto' },
+const regionalServiceGroups = [
+  {
+    title: 'Manutenção elétrica',
+    links: [
+      { name: 'Manutenção elétrica em Brasília', href: '/servicos/manutencao-eletrica' },
+      { name: 'Serviços elétricos em Águas Lindas de Goiás', href: '/servicos/manutencao-eletrica' },
+      { name: 'Instalações elétricas no Distrito Federal', href: '/servicos/manutencao-eletrica' },
+    ],
+  },
+  {
+    title: 'Manutenção hidráulica',
+    links: [
+      { name: 'Manutenção hidráulica em Brasília', href: '/servicos/manutencao-hidraulica' },
+      { name: 'Encanador em Taguatinga', href: '/local/encanador-taguatinga' },
+      { name: 'Encanador no Guará', href: '/local/encanador-guara' },
+      { name: 'Encanador em Águas Claras', href: '/local/encanador-aguas-claras' },
+      { name: 'Encanador no Plano Piloto', href: '/local/encanador-plano-piloto' },
+      { name: 'Manutenção hidráulica em Águas Lindas de Goiás', href: '/servicos/manutencao-hidraulica' },
+      { name: 'Caça-vazamentos', href: '/servicos/caca-vazamentos' },
+      { name: 'Desentupimento', href: '/servicos/desentupimento' },
+    ],
+  },
+  {
+    title: 'Manutenção eletrônica',
+    links: [
+      { name: 'Manutenção eletrônica em Brasília', href: '/servicos/manutencao-eletronica' },
+      { name: 'Manutenção eletrônica em Águas Lindas de Goiás', href: '/servicos/manutencao-eletronica' },
+    ],
+  },
+  {
+    title: 'Manutenção predial',
+    links: [
+      { name: 'Manutenção predial em Brasília', href: '/servicos/manutencao-hidraulica-predial' },
+      { name: 'Manutenção predial no Distrito Federal', href: '/servicos/manutencao-hidraulica-predial' },
+      { name: 'Manutenção predial em Águas Lindas de Goiás', href: '/servicos/manutencao-hidraulica-predial' },
+    ],
+  },
 ];
 
 export default function Footer() {
@@ -176,23 +204,30 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Links regionais prioritários, sem repetir centenas de localidades */}
+        {/* Serviços por região, organizados por especialidade */}
         <div className="border-t border-gray-200 dark:border-gray-800 mt-12 pt-8">
-          <div className="max-w-4xl mx-auto">
-            <h3 className="text-xl font-bold mb-3 text-center">Atendimento por região</h3>
-            <p className="text-center text-sm text-gray-600 dark:text-gray-400 mb-5">
-              Consulte as páginas prioritárias por especialidade e região. A disponibilidade é confirmada pela equipe.
+          <div className="max-w-6xl mx-auto">
+            <h3 className="text-xl font-bold mb-3 text-center">Serviços por região de atendimento</h3>
+            <p className="text-center text-sm text-gray-600 dark:text-gray-400 mb-8">
+              Encontre soluções em manutenção elétrica, hidráulica, eletrônica e predial em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás.
             </p>
-            <nav aria-label="Páginas regionais prioritárias">
-              <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 text-sm">
-                {priorityRegionLinks.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="text-blue-700 dark:text-blue-300 hover:underline">
-                      {link.name}
-                    </Link>
-                  </li>
+            <nav aria-label="Serviços por região de atendimento">
+              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                {regionalServiceGroups.map((group) => (
+                  <div key={group.title}>
+                    <h4 className="font-semibold text-gray-900 dark:text-white mb-3">{group.title}</h4>
+                    <ul className="space-y-2 text-sm">
+                      {group.links.map((link) => (
+                        <li key={`${group.title}-${link.name}`}>
+                          <Link href={link.href} className="text-blue-700 dark:text-blue-300 hover:underline">
+                            {link.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </nav>
           </div>
 
