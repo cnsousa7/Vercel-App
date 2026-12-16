@@ -4,7 +4,6 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Testimonials from '../components/Testimonials';
 import ServicesSection from '../components/ServicesSection';
-import TerritorialCoverage from '../components/TerritorialCoverage';
 import SchemaLocalBusiness from '../components/SchemaLocalBusiness';
 import SEO from '../components/SEO';
 import FAQ from '../components/FAQ';
@@ -56,8 +55,6 @@ export default function Home() {
         </section>
 
         <ServicesSection uf="DF" />
-
-        <TerritorialCoverage />
 
         {/* Why Choose Us */}
         <section className="py-20 bg-white dark:bg-gray-900 transition-colors duration-300">

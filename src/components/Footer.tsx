@@ -153,11 +153,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#areas-atendidas" className="text-gray-600 dark:text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-white transition-colors">
-                  Regiões atendidas
-                </Link>
-              </li>
-              <li>
                 <Link href="/#contato" className="text-gray-600 dark:text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-white transition-colors">
                   Contato
                 </Link>
