@@ -4,6 +4,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Testimonials from '../components/Testimonials';
 import ServicesSection from '../components/ServicesSection';
+import TerritorialCoverage from '../components/TerritorialCoverage';
 import SchemaLocalBusiness from '../components/SchemaLocalBusiness';
 import SEO from '../components/SEO';
 import FAQ from '../components/FAQ';
@@ -15,7 +16,7 @@ const conversionFaq = [
   },
   {
     question: 'Vocês atendem em quais regiões?',
-    answer: 'Atendemos Brasília e as regiões administrativas do Distrito Federal, além do Entorno, incluindo Águas Lindas de Goiás. Consulte a equipe para confirmar a disponibilidade na sua localidade.',
+    answer: 'Atendemos Brasília e as Regiões Administrativas do Distrito Federal, além de Águas Lindas de Goiás. Consulte a equipe para confirmar a disponibilidade na sua localidade.',
   },
 ];
 
@@ -23,8 +24,8 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <SEO
-        title="Manutenção Elétrica, Hidráulica e Eletrônica em Brasília e no DF | CNSOUSATEC"
-        description="Manutenção elétrica, hidráulica e eletrônica para residências, comércios, condomínios e empresas em Brasília e no Distrito Federal. Solicite orientação pelo WhatsApp."
+        title="Manutenção elétrica, hidráulica e eletrônica em Brasília e DF | CNSOUSATEC"
+        description="Manutenção elétrica, hidráulica e eletrônica para residências, comércios, condomínios e empresas em Brasília, no Distrito Federal e em Águas Lindas de Goiás. Consulte a disponibilidade pelo WhatsApp."
         canonical="https://www.cnsousatec.com.br"
       />
 
@@ -37,10 +38,10 @@ export default function Home() {
           <div className="container mx-auto px-4 relative z-10">
             <div className="cns-hero__content mx-auto text-center text-white">
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
-                Manutenção técnica para residências, comércios e empresas
+                CNSOUSATEC — Manutenção Elétrica, Hidráulica e Eletrônica em Brasília, Distrito Federal e Águas Lindas de Goiás
               </h1>
               <p className="text-xl md:text-2xl mb-10 text-blue-100 dark:text-blue-200">
-                Serviços elétricos, hidráulicos e eletrônicos em Brasília e no Distrito Federal
+                Atendimento para residências, comércios, condomínios e empresas. Informe sua região e o tipo de serviço para confirmar a disponibilidade.
               </p>
               <div className="cns-hero__cta-row justify-center">
                 <UrgentMaintenanceCta />
@@ -55,6 +56,8 @@ export default function Home() {
         </section>
 
         <ServicesSection uf="DF" />
+
+        <TerritorialCoverage />
 
         {/* Why Choose Us */}
         <section className="py-20 bg-white dark:bg-gray-900 transition-colors duration-300">

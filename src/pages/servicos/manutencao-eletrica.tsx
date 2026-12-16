@@ -6,22 +6,23 @@ import Footer from '../../components/Footer';
 import { motion } from 'framer-motion';
 import { Zap, CheckCircle, Shield, Clock, Award } from 'lucide-react';
 import { ExpressQuoteCta, UrgentMaintenanceCta } from '../../components/cro/WhatsAppCta';
+import { regioesAdministrativasDf } from '../../lib/areas-atendimento';
 
 export default function ManutencaoEletrica() {
   return (
     <>
       <SEO
-        title="Eletricista 24h em Brasília e DF | Emergência CNSOUSATEC"
-        description="Eletricista 24h para curto-circuito, quadros e instalações em Brasília e DF. Equipe qualificada, resposta rápida e orçamento expresso. Ligue agora."
+        title="Manutenção elétrica em Brasília e no DF | CNSOUSATEC"
+        description="Manutenção elétrica para residências, comércios, condomínios e empresas em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás."
         canonical="https://www.cnsousatec.com.br/servicos/manutencao-eletrica"
       />
       <ServiceSchema 
-        name="Eletricista 24h Brasília e Águas Lindas"
+        name="Manutenção elétrica em Brasília, Distrito Federal e Águas Lindas de Goiás"
         serviceSlug="manutencao-eletrica"
         canonicalUrl="https://www.cnsousatec.com.br/servicos/manutencao-eletrica"
-        description="Serviços elétricos de emergência, curto-circuito e manutenção predial em Brasília, Águas Lindas de Goiás e todo o DF e Entorno."
+        description="Serviços elétricos, reparos e manutenção predial em Brasília, no Distrito Federal e em Águas Lindas de Goiás."
         serviceType="Electrical Engineering"
-        areaServed={['Brasília', 'Taguatinga', 'Águas Claras', 'Guará', 'Sudoeste', 'Asa Norte', 'Asa Sul', 'Águas Lindas de Goiás', 'Jardim Brasília', 'Mansões Centro']}
+        areaServed={['Brasília', 'Distrito Federal', 'Águas Lindas de Goiás', ...regioesAdministrativasDf]}
       />
 
       <Header />
@@ -68,11 +69,11 @@ export default function ManutencaoEletrica() {
                 </h2>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-                  A <strong>Cnsousatec</strong> é referência em serviços de manutenção elétrica no Distrito Federal, oferecendo soluções completas e personalizadas para empresas, condomínios e estabelecimentos comerciais. Nossa equipe de profissionais altamente qualificados está preparada para atender todas as suas necessidades em instalações elétricas, desde projetos simples até sistemas complexos de alta tensão.
+                  A <strong>Cnsousatec</strong> recebe solicitações de manutenção elétrica no Distrito Federal para empresas, condomínios, comércios e residências. O escopo é definido conforme o tipo de instalação, o problema informado e a disponibilidade do atendimento.
                 </p>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-                  Com anos de experiência no mercado, entendemos que a segurança e a eficiência do sistema elétrico são fundamentais para o funcionamento adequado de qualquer empreendimento. Por isso, trabalhamos com equipamentos de última geração e seguimos rigorosamente todas as normas técnicas da ABNT, garantindo instalações seguras, duráveis e em conformidade com as exigências legais.
+                  A segurança deve orientar qualquer intervenção elétrica. Ao solicitar uma avaliação, informe o tipo de imóvel, o quadro ou circuito envolvido e os sinais observados. A necessidade de visita, materiais, prazo e orçamento deve ser confirmada para cada caso.
                 </p>
 
                 <h2 className="text-3xl font-bold mb-6 mt-12 text-gray-900 dark:text-white">
@@ -105,7 +106,7 @@ export default function ManutencaoEletrica() {
                     <div>
                       <h3 className="font-bold text-lg mb-2 text-gray-900 dark:text-white">Manutenção Corretiva</h3>
                       <p className="text-gray-600 dark:text-gray-400">
-                        Atendimento rápido para reparos emergenciais e solução de problemas elétricos.
+                        Avaliação de reparos e falhas elétricas conforme o problema informado e a disponibilidade.
                       </p>
                     </div>
                   </div>
@@ -152,25 +153,25 @@ export default function ManutencaoEletrica() {
                 <div className="grid md:grid-cols-3 gap-6 mb-12">
                   <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
                     <Shield className="w-12 h-12 text-blue-600 dark:text-blue-400 mb-4" />
-                    <h3 className="font-bold text-xl mb-3 text-gray-900 dark:text-white">Segurança Garantida</h3>
+                    <h3 className="font-bold text-xl mb-3 text-gray-900 dark:text-white">Segurança na avaliação</h3>
                     <p className="text-gray-600 dark:text-gray-400">
-                      Todos os nossos serviços seguem rigorosamente as normas da ABNT NBR 5410 e NR-10, garantindo máxima segurança.
+                      A equipe orienta a forma adequada de descrever o problema e os cuidados iniciais antes de qualquer avaliação.
                     </p>
                   </div>
 
                   <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
                     <Clock className="w-12 h-12 text-blue-600 dark:text-blue-400 mb-4" />
-                    <h3 className="font-bold text-xl mb-3 text-gray-900 dark:text-white">Atendimento Rápido</h3>
+                    <h3 className="font-bold text-xl mb-3 text-gray-900 dark:text-white">Disponibilidade a confirmar</h3>
                     <p className="text-gray-600 dark:text-gray-400">
-                      Equipe disponível para atendimentos emergenciais, minimizando o tempo de parada das suas operações.
+                      Informe a região e a urgência do problema para que a equipe confirme a possibilidade de atendimento.
                     </p>
                   </div>
 
                   <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
                     <Award className="w-12 h-12 text-blue-600 dark:text-blue-400 mb-4" />
-                    <h3 className="font-bold text-xl mb-3 text-gray-900 dark:text-white">Profissionais Certificados</h3>
+                    <h3 className="font-bold text-xl mb-3 text-gray-900 dark:text-white">Escopo adequado ao imóvel</h3>
                     <p className="text-gray-600 dark:text-gray-400">
-                      Eletricistas qualificados com certificação NR-10 e treinamento contínuo em novas tecnologias.
+                      O serviço e os materiais necessários dependem das características da instalação e devem ser definidos no atendimento.
                     </p>
                   </div>
                 </div>
@@ -188,15 +189,15 @@ export default function ManutencaoEletrica() {
                 </p>
 
                 <h2 className="text-3xl font-bold mb-6 mt-12 text-gray-900 dark:text-white">
-                  Atendimento em Todo o Distrito Federal
+                  Atendimento em Brasília, no Distrito Federal e em Águas Lindas de Goiás
                 </h2>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-                  A Cnsousatec atende todas as regiões administrativas do Distrito Federal, incluindo Brasília, Taguatinga, Ceilândia, Samambaia, Águas Claras, Guará, Sobradinho, Planaltina, Gama e demais localidades. Nossa frota está estrategicamente posicionada para garantir atendimento rápido e eficiente em qualquer região.
+                  A solicitação pode ser avaliada para Brasília, as 35 Regiões Administrativas do Distrito Federal e Águas Lindas de Goiás. Informe a cidade, a região e o tipo de imóvel para confirmar a disponibilidade.
                 </p>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-                  Seja para uma pequena manutenção ou um grande projeto de instalação elétrica, estamos prontos para atender sua necessidade com excelência, pontualidade e preços competitivos. Entre em contato conosco e solicite um orçamento sem compromisso. Nossa equipe de atendimento está pronta para esclarecer todas as suas dúvidas e oferecer a melhor solução para o seu caso.
+                  Envie pelo WhatsApp o tipo de serviço, a região e os sinais observados. A equipe poderá orientar os próximos passos e confirmar o escopo, o prazo e o orçamento conforme a solicitação.
                 </p>
               </motion.div>
             </div>

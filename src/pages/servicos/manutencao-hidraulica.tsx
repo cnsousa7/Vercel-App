@@ -10,7 +10,7 @@ import { CustomWhatsAppCta } from '../../components/cro/WhatsAppCta';
 import { PhoneCta } from '../../components/cro/PhoneCta';
 
 const canonical = 'https://www.cnsousatec.com.br/servicos/manutencao-hidraulica';
-const whatsappMessage = 'Olá! Preciso de manutenção hidráulica em Brasília - DF. Minha região (Guará, Taguatinga, Águas Claras, Plano Piloto, Asa Sul, Asa Norte ou Octogonal) é: ____. O problema ou serviço é: ____. Gostaria de verificar a disponibilidade e solicitar orientação.';
+const whatsappMessage = 'Olá! Preciso de manutenção hidráulica. Minha cidade ou região é: ____. O problema ou serviço é: ____. Gostaria de verificar a disponibilidade e solicitar orientação.';
 
 const serviceRoutes = [
   {
@@ -59,17 +59,17 @@ export default function ManutencaoHidraulica() {
   return (
     <>
       <SEO
-        title="Manutenção hidráulica em Brasília - DF | CNSOUSATEC"
-        description="Manutenção hidráulica em Brasília - DF, Guará, Taguatinga, Águas Claras, Plano Piloto, Asa Sul, Asa Norte e Octogonal. Relate o problema pelo WhatsApp."
+        title="Manutenção hidráulica em Brasília e no DF | CNSOUSATEC"
+        description="Manutenção hidráulica para residências, comércios, condomínios e empresas em Brasília, no Distrito Federal e em Águas Lindas de Goiás. Relate o problema pelo WhatsApp."
         canonical={canonical}
       />
       <ServiceSchema
-        name="Manutenção hidráulica em Brasília - DF"
+        name="Manutenção hidráulica em Brasília, Distrito Federal e Águas Lindas de Goiás"
         serviceSlug="manutencao-hidraulica"
         canonicalUrl={canonical}
-        description="Avaliação e manutenção de instalações hidráulicas para imóveis residenciais, comerciais e prediais em Brasília - DF e regiões atendidas."
+        description="Avaliação e manutenção de instalações hidráulicas para imóveis residenciais, comerciais e prediais em Brasília, no Distrito Federal e em Águas Lindas de Goiás."
         serviceType="Manutenção hidráulica"
-        areaServed={['Brasília - DF', 'Guará', 'Taguatinga', 'Águas Claras', 'Plano Piloto', 'Asa Sul', 'Asa Norte', 'Octogonal']}
+        areaServed={['Brasília - DF', 'Distrito Federal', 'Águas Lindas de Goiás']}
       />
 
       <Header />
@@ -84,9 +84,9 @@ export default function ManutencaoHidraulica() {
               <div className="bg-cyan-500 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" aria-hidden="true">
                 <Droplet className="w-10 h-10" />
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">Manutenção hidráulica em Brasília - DF e regiões atendidas</h1>
+              <h1 className="text-4xl md:text-5xl font-bold mb-6">Manutenção hidráulica em Brasília, no Distrito Federal e em Águas Lindas de Goiás</h1>
               <p className="text-xl text-cyan-100 mb-8">
-                Avaliação de vazamentos, pressão, registros, tubulações e outros problemas hidráulicos em Brasília - DF, incluindo Guará, Taguatinga, Águas Claras, Plano Piloto, Asa Sul, Asa Norte e Octogonal, conforme as informações do imóvel e a disponibilidade da equipe.
+                Avaliação de vazamentos, pressão, registros, tubulações e outros problemas hidráulicos em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás, conforme as informações do imóvel e a disponibilidade da equipe.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <CustomWhatsAppCta message={whatsappMessage} service="manutencao-hidraulica" placement="hydraulic_hub_hero">
@@ -110,7 +110,7 @@ export default function ManutencaoHidraulica() {
             <div className="max-w-3xl mb-12">
               <h2 className="text-3xl font-bold mb-5 text-gray-900 dark:text-white">Qual problema hidráulico você precisa avaliar?</h2>
               <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-                A manutenção começa pela compreensão do sintoma. Informe a região — Guará, Taguatinga, Águas Claras, Plano Piloto, Asa Sul, Asa Norte, Octogonal ou outra área de Brasília - DF —, o tipo de imóvel, o ambiente afetado e quando o problema começou. Com essas informações, a equipe pode orientar o próximo passo e confirmar se há disponibilidade para uma avaliação.
+                A manutenção começa pela compreensão do sintoma. Informe sua cidade ou região, o tipo de imóvel, o ambiente afetado e quando o problema começou. Com essas informações, a equipe pode orientar o próximo passo e confirmar se há disponibilidade para uma avaliação.
               </p>
             </div>
 

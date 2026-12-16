@@ -6,6 +6,7 @@ import Footer from '../../components/Footer';
 import { motion } from 'framer-motion';
 import { Cpu, CheckCircle, Wrench, Zap, Settings } from 'lucide-react';
 import { ExpressQuoteCta, UrgentMaintenanceCta } from '../../components/cro/WhatsAppCta';
+import { regioesAdministrativasDf } from '../../lib/areas-atendimento';
 
 export default function ManutencaoEletronica() {
   return (
@@ -19,9 +20,9 @@ export default function ManutencaoEletronica() {
         name="Manutenção Eletrônica Brasília e Águas Lindas"
         serviceSlug="manutencao-eletronica"
         canonicalUrl="https://www.cnsousatec.com.br/servicos/manutencao-eletronica"
-        description="Conserto de placas eletrônicas e manutenção de equipamentos em Brasília, Águas Lindas de Goiás e todo o Entorno."
+        description="Conserto de placas eletrônicas e manutenção de equipamentos em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás."
         serviceType="Electronics Repair"
-        areaServed={['Brasília', 'Taguatinga', 'Águas Claras', 'Guará', 'Sudoeste', 'Asa Norte', 'Asa Sul', 'Águas Lindas de Goiás', 'Jardim Brasília', 'Mansões Centro']}
+        areaServed={['Brasília', 'Distrito Federal', 'Águas Lindas de Goiás', ...regioesAdministrativasDf]}
       />
 
       <Header />

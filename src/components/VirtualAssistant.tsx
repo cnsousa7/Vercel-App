@@ -42,9 +42,9 @@ const locationOptions = [
     description: 'Atendimento nas regiões administrativas do DF.',
   },
   {
-    id: 'entorno',
-    label: 'Entorno do DF',
-    description: 'Águas Lindas e demais cidades atendidas na região.',
+    id: 'aguas-lindas',
+    label: 'Águas Lindas de Goiás',
+    description: 'Informe o bairro ou localidade para confirmar a disponibilidade.',
   },
   {
     id: 'confirmar',
@@ -96,9 +96,9 @@ const issueOptions = [
 
 const urgencyOptions = [
   {
-    id: 'emergencia',
-    label: 'Emergência 24h',
-    description: 'Prioridade para minimizar parada, risco ou prejuízo.',
+    id: 'urgente',
+    label: 'Chamado urgente',
+    description: 'Preciso verificar a disponibilidade para um problema urgente.',
   },
   {
     id: 'hoje',
@@ -241,7 +241,7 @@ export default function VirtualAssistant() {
       {
         id: 'bot-location',
         sender: 'bot',
-        text: 'Excelente escolha. A CNSOUSATEC atende o DF e o Entorno. Em qual região fica o atendimento?',
+        text: 'Excelente escolha. A CNSOUSATEC atende as Regiões Administrativas do Distrito Federal e Águas Lindas de Goiás, conforme a disponibilidade. Em qual região fica o atendimento?',
       },
     ]);
   };

@@ -7,6 +7,7 @@ import FAQ, { type FAQItem } from './FAQ';
 import { CheckCircle, Droplet, Wrench } from 'lucide-react';
 import { CustomWhatsAppCta } from './cro/WhatsAppCta';
 import { PhoneCta } from './cro/PhoneCta';
+import { localidadesAguasLindas, regioesAdministrativasDf } from '../lib/areas-atendimento';
 
 export interface HydraulicServiceLandingProps {
   title: string;
@@ -33,16 +34,13 @@ const relatedPages = [
 
 const hydraulicServiceAreas = [
   'Brasília - DF',
-  'Guará',
-  'Taguatinga',
-  'Águas Claras',
-  'Plano Piloto',
-  'Asa Sul',
-  'Asa Norte',
-  'Octogonal',
+  'Distrito Federal',
+  'Águas Lindas de Goiás',
+  ...regioesAdministrativasDf,
+  ...localidadesAguasLindas,
 ];
 
-const hydraulicServiceAreasText = 'Brasília - DF, incluindo Guará, Taguatinga, Águas Claras, Plano Piloto, Asa Sul, Asa Norte e Octogonal';
+const hydraulicServiceAreasText = 'Brasília, todas as Regiões Administrativas do Distrito Federal e Águas Lindas de Goiás';
 
 const ctaCopy: Record<string, { primary: string; secondary: string; phone: string }> = {
   encanador: {

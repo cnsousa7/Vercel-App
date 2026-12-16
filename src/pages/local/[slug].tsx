@@ -116,11 +116,11 @@ export default function LocalPage(props: LocalPageProps) {
                 href={getLocalityWhatsAppUrl(localidadeNome, servicoNome)}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackWhatsAppClick({ placement: 'locality_page', service: servicoNome, locality: localidadeNome, label: 'Solicitar Orçamento Expresso' })}
+                onClick={() => trackWhatsAppClick({ placement: 'locality_page', service: servicoNome, locality: localidadeNome, label: 'Solicitar orçamento' })}
                 className="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-lg text-lg transition-colors duration-200 inline-flex items-center gap-2"
               >
                 <Phone className="w-5 h-5" />
-                Solicitar Orçamento Expresso
+                Solicitar orçamento
               </a>
             </motion.div>
           </div>
@@ -320,11 +320,11 @@ export default function LocalPage(props: LocalPageProps) {
                   href={getLocalityWhatsAppUrl(localidadeNome, servicoNome)}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackWhatsAppClick({ placement: 'locality_page', service: servicoNome, locality: localidadeNome, label: 'Solicitar Orçamento Expresso' })}
+                onClick={() => trackWhatsAppClick({ placement: 'locality_page', service: servicoNome, locality: localidadeNome, label: 'Solicitar orçamento' })}
                 className="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-lg text-lg transition-colors duration-200 inline-flex items-center gap-2"
               >
                 <Phone className="w-5 h-5" />
-                Solicitar Orçamento Expresso
+                Solicitar orçamento
               </a>
             </motion.div>
           </div>
@@ -412,7 +412,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
     : `${popularTerm} em ${localidadeNome} | Atendimento ${uf} | CNSOUSATEC`;
   const description = isHydraulic
     ? `Manutenção hidráulica em ${localidadeNome}, ${uf}: informe vazamentos, entupimentos ou reparos em tubulações e confirme a disponibilidade da equipe. Fale com a CNSOUSATEC.`
-    : `${popularTerm} em ${localidadeNome}, ${uf}: ${servicoBase} para residências e empresas, com equipe local e orçamento expresso. Fale com a CNSOUSATEC agora.`;
+    : `${popularTerm} em ${localidadeNome}, ${uf}: ${servicoBase} para residências e empresas. Informe os detalhes para confirmar a disponibilidade com a CNSOUSATEC.`;
 
   return {
     props: {

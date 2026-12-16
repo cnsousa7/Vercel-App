@@ -153,6 +153,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/#areas-atendidas" className="text-gray-600 dark:text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-white transition-colors">
+                  Regiões atendidas
+                </Link>
+              </li>
+              <li>
                 <Link href="/#contato" className="text-gray-600 dark:text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-white transition-colors">
                   Contato
                 </Link>
@@ -197,7 +202,7 @@ export default function Footer() {
           </div>
 
           <p className="text-center text-xs text-gray-600 dark:text-gray-400 mt-10">
-            Atendimento técnico para as regiões administrativas do Distrito Federal e localidades do entorno, conforme a disponibilidade da equipe.
+              Atendimento técnico em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás, conforme a disponibilidade da equipe.
           </p>
         </div>
 

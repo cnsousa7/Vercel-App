@@ -1,4 +1,5 @@
 import { WHATSAPP_NUMBER, getGeneralWhatsAppUrl } from './cro/whatsapp';
+import { regioesAdministrativasDf } from '../lib/areas-atendimento';
 
 type Uf = 'DF' | 'GO';
 
@@ -67,9 +68,9 @@ export default function LocalBusinessSchema({
           addressCountry: 'BR',
         },
       }]
-    : [
+      : [
         { '@type': 'AdministrativeArea', name: 'Distrito Federal' },
-        { '@type': 'AdministrativeArea', name: 'Entorno do Distrito Federal' },
+        ...regioesAdministrativasDf.map((name) => ({ '@type': 'AdministrativeArea', name })),
         { '@type': 'City', name: 'Águas Lindas de Goiás' },
       ];
 
@@ -79,7 +80,7 @@ export default function LocalBusinessSchema({
     '@id': localBusinessId,
     name: displayName,
     alternateName: ['Cnsousatec', 'CNSOUSATEC Brasília', 'CNSOUSATEC Manutenção'],
-    description: description || 'Serviços especializados de manutenção elétrica, eletrônica e hidráulica em Brasília, Distrito Federal e Entorno.',
+    description: description || 'Serviços especializados de manutenção elétrica, eletrônica e hidráulica em Brasília, Distrito Federal e Águas Lindas de Goiás.',
     url: canonicalUrl,
     telephone: `+${WHATSAPP_NUMBER}`,
     logo: logoUrl,

@@ -3,11 +3,11 @@ import HydraulicServiceLanding from '../../components/HydraulicServiceLanding';
 export default function InstalacaoHidraulicaPage() {
   return (
     <HydraulicServiceLanding
-      title="Instalação hidráulica em Brasília - DF | CNSOUSATEC"
-      description="Instalação hidráulica em Brasília - DF, Guará, Taguatinga, Águas Claras, Plano Piloto, Asa Sul, Asa Norte e Octogonal. Solicite uma avaliação."
+      title="Instalação hidráulica em Brasília e no DF | CNSOUSATEC"
+      description="Instalação hidráulica em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás. Solicite uma avaliação."
       canonical="https://www.cnsousatec.com.br/servicos/instalacao-hidraulica"
-      heading="Instalação hidráulica em Brasília - DF e regiões atendidas"
-      intro="Soluções para novos pontos de água, esgoto e adequações hidráulicas em residências, empresas, lojas e condomínios de Brasília - DF, incluindo Guará, Taguatinga, Águas Claras, Plano Piloto, Asa Sul, Asa Norte e Octogonal."
+      heading="Instalação hidráulica em Brasília, no Distrito Federal e em Águas Lindas de Goiás"
+      intro="Soluções para novos pontos de água, esgoto e adequações hidráulicas em residências, empresas, lojas e condomínios de Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás."
       services={[
         'Instalação e adequação de pontos de água e esgoto',
         'Ampliação ou reforma de redes hidráulicas',
@@ -21,7 +21,7 @@ export default function InstalacaoHidraulicaPage() {
         'Para uma avaliação inicial, informe o endereço ou região, o tipo de imóvel, os pontos que precisam ser criados ou alterados e se a instalação faz parte de uma reforma. Fotos, medidas e uma descrição do objetivo ajudam a entender o escopo.',
         'Cada obra possui necessidades próprias. Materiais, prazo, orçamento e etapas devem ser definidos após a análise das informações e, quando necessário, uma visita técnica.',
       ]}
-      whatsappMessage="Olá! Preciso de instalação ou adequação hidráulica em Brasília - DF. Minha região (Guará, Taguatinga, Águas Claras, Plano Piloto, Asa Sul, Asa Norte ou Octogonal) é: ____. O imóvel é: ____. Preciso fazer: ____. Gostaria de solicitar uma avaliação."
+      whatsappMessage="Olá! Preciso de instalação ou adequação hidráulica. Minha cidade ou região é: ____. O imóvel é: ____. Preciso fazer: ____. Gostaria de solicitar uma avaliação."
       serviceKey="instalacao-hidraulica"
       faqs={[
         { question: 'Atendem reformas e novos pontos hidráulicos?', answer: 'A solicitação pode ser avaliada para reformas, ampliações e novos pontos de água ou esgoto, conforme o escopo e a disponibilidade da equipe.' },
