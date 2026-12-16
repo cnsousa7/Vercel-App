@@ -17,7 +17,8 @@ export default function ServicesSection({ uf = 'DF' }: ServicesSectionProps) {
         : "Reparos, instalações e manutenção elétrica para imóveis residenciais e comerciais.",
       icon: <Zap className="w-8 h-8 text-blue-600" />,
       link: "/servicos/manutencao-eletrica",
-      image: "/optimized/images/eletrica.webp"
+      image: "/optimized/images/eletrica.webp",
+      imageAlt: "Manutenção elétrica em instalações residenciais e comerciais"
     },
     {
       title: "Manutenção Hidráulica",
@@ -26,7 +27,8 @@ export default function ServicesSection({ uf = 'DF' }: ServicesSectionProps) {
         : "Consertos de vazamentos, desentupimentos, instalações e manutenção hidráulica residencial e predial.",
       icon: <Clock className="w-8 h-8 text-cyan-600" />,
       link: "/servicos/manutencao-hidraulica",
-      image: "/optimized/images/hidraulica.webp"
+      image: "/optimized/images/hidraulica.webp",
+      imageAlt: "Manutenção hidráulica para vazamentos, tubulações e instalações"
     },
     {
       title: "Manutenção Eletrônica",
@@ -35,7 +37,8 @@ export default function ServicesSection({ uf = 'DF' }: ServicesSectionProps) {
         : "Reparo de portões eletrônicos, câmeras de segurança e manutenção de equipamentos eletrônicos do dia a dia.",
       icon: <Shield className="w-8 h-8 text-purple-600" />,
       link: "/servicos/manutencao-eletronica",
-      image: "/optimized/images/eletronica.webp"
+      image: "/optimized/images/eletronica.webp",
+      imageAlt: "Manutenção eletrônica e reparo de sistemas e equipamentos"
     }
   ];
 
@@ -65,7 +68,7 @@ export default function ServicesSection({ uf = 'DF' }: ServicesSectionProps) {
                 <div className="relative h-48 overflow-hidden">
                   <Image
                     src={service.image}
-                    alt={service.title}
+                    alt={service.imageAlt}
                     fill
                     sizes="(min-width: 768px) 33vw, 100vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-110"

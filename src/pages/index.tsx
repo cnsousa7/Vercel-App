@@ -10,12 +10,28 @@ import FAQ from '../components/FAQ';
 
 const conversionFaq = [
   {
-    question: 'A CNSOUSATEC atende chamados urgentes?',
-    answer: 'A equipe pode avaliar chamados urgentes de elétrica e hidráulica conforme a disponibilidade. Envie uma mensagem pelo WhatsApp com a cidade, o tipo de problema e algumas fotos para confirmar o atendimento.',
+    question: 'Quais serviços de manutenção a CNSOUSATEC oferece?',
+    answer: 'A CNSOUSATEC oferece manutenção elétrica, hidráulica e eletrônica, incluindo reparos, instalações, avaliação de falhas e adequações conforme o tipo de imóvel e o escopo solicitado.',
   },
   {
-    question: 'Vocês atendem em quais regiões?',
-    answer: 'Atendemos Brasília e as Regiões Administrativas do Distrito Federal, além de Águas Lindas de Goiás. Consulte a equipe para confirmar a disponibilidade na sua localidade.',
+    question: 'A empresa atende residências e empresas?',
+    answer: 'Sim. As solicitações podem ser avaliadas para residências, comércios, condomínios e empresas. Informe o tipo de imóvel e o problema no primeiro contato.',
+  },
+  {
+    question: 'A CNSOUSATEC atende em Águas Lindas de Goiás?',
+    answer: 'A empresa recebe solicitações de Águas Lindas de Goiás. Informe o bairro ou a localidade, o tipo de serviço e os detalhes do problema para confirmar a disponibilidade.',
+  },
+  {
+    question: 'Como solicitar um orçamento?',
+    answer: 'Envie uma mensagem pelo WhatsApp com sua cidade ou região, o tipo de imóvel, o serviço necessário e, quando for seguro, fotos ou vídeos do problema. O orçamento depende do escopo e das informações disponíveis.',
+  },
+  {
+    question: 'Como funciona a avaliação técnica?',
+    answer: 'A equipe analisa as informações iniciais, orienta os próximos passos e confirma se é necessária uma avaliação no local. O prazo, os materiais e o escopo são definidos conforme cada solicitação.',
+  },
+  {
+    question: 'Quais serviços elétricos e hidráulicos são realizados?',
+    answer: 'Entre as solicitações estão reparos elétricos, quadros e instalações, além de vazamentos, entupimentos, registros, tubulações e instalações hidráulicas. A disponibilidade deve ser confirmada para cada caso.',
   },
 ];
 
@@ -23,9 +39,11 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <SEO
-        title="Manutenção elétrica, hidráulica e eletrônica em Brasília e DF | CNSOUSATEC"
-        description="Manutenção elétrica, hidráulica e eletrônica para residências, comércios, condomínios e empresas em Brasília, no Distrito Federal e em Águas Lindas de Goiás. Consulte a disponibilidade pelo WhatsApp."
-        canonical="https://www.cnsousatec.com.br"
+        title="Manutenção em Brasília e Águas Lindas | CNSOUSATEC"
+        description="Manutenção elétrica, hidráulica e eletrônica em Brasília e Águas Lindas de Goiás. Atendimento para residências, comércios, condomínios e empresas."
+        canonical="https://www.cnsousatec.com.br/"
+        ogImage="/CNSOUSATEC-logo-restored.png"
+        ogImageAlt="Logo oficial da CNSOUSATEC"
       />
 
       <SchemaLocalBusiness />
@@ -36,11 +54,14 @@ export default function Home() {
         <section className="cns-hero relative bg-blue-600 dark:bg-blue-900 overflow-hidden transition-colors duration-300">
           <div className="container mx-auto px-4 relative z-10">
             <div className="cns-hero__content mx-auto text-center text-white">
+              <p className="text-base md:text-lg font-semibold text-blue-100 dark:text-blue-200 mb-4">
+                Para residências, comércios, condomínios e empresas.
+              </p>
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
-                CNSOUSATEC — Manutenção Elétrica, Hidráulica e Eletrônica em Brasília, Distrito Federal e Águas Lindas de Goiás
+                Manutenção elétrica, hidráulica e eletrônica em Brasília e Águas Lindas de Goiás.
               </h1>
               <p className="text-xl md:text-2xl mb-10 text-blue-100 dark:text-blue-200">
-                Atendimento para residências, comércios, condomínios e empresas. Informe sua região e o tipo de serviço para confirmar a disponibilidade.
+                Atendimento técnico especializado para residências, comércios, condomínios e empresas no Distrito Federal e em Águas Lindas de Goiás. Solicite uma avaliação e orçamento pelo WhatsApp.
               </p>
               <div className="cns-hero__cta-row justify-center">
                 <UrgentMaintenanceCta />
@@ -55,6 +76,17 @@ export default function Home() {
         </section>
 
         <ServicesSection uf="DF" />
+
+        <section className="py-16 bg-white dark:bg-gray-900 transition-colors duration-300">
+          <div className="container mx-auto px-4 max-w-4xl text-center">
+            <h2 className="text-3xl md:text-4xl font-bold mb-5 text-gray-900 dark:text-white">
+              Manutenção para imóveis no Distrito Federal e em Águas Lindas de Goiás
+            </h2>
+            <p className="text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+              A CNSOUSATEC recebe solicitações de serviços elétricos, hidráulicos e eletrônicos para residências, estabelecimentos comerciais, condomínios e empresas em Brasília, nas regiões do Distrito Federal e em Águas Lindas de Goiás. Informe sua localização e o problema para confirmar a disponibilidade e receber orientação sobre o próximo passo.
+            </p>
+          </div>
+        </section>
 
         {/* Why Choose Us */}
         <section className="py-20 bg-white dark:bg-gray-900 transition-colors duration-300">
@@ -112,7 +144,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-700 rounded-[40px] blur-2xl opacity-20 group-hover:opacity-30 transition-opacity duration-500"></div>
                 <div className="relative bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl rounded-[40px] p-10 md:p-12 border border-white/20 dark:border-gray-700/20 shadow-2xl">
                   <h3 className="text-3xl md:text-4xl font-bold mb-8 text-gray-900 dark:text-white">Entre em Contato</h3>
-                  <p className="text-gray-600 dark:text-gray-300 mb-12 text-lg">Estamos prontos para atender suas necessidades com excelência e rapidez.</p>
+                  <p className="text-gray-600 dark:text-gray-300 mb-12 text-lg">Informe sua necessidade para receber orientação sobre o serviço adequado.</p>
                   
                   <div className="space-y-6">
                     {[
