@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const baseUrl = 'https://www.cnsousatec.com.br';
+const localitiesFile = path.join(__dirname, '../src/lib/localidades.ts');
 
 const staticUrls = [
   '',
@@ -27,7 +28,21 @@ const priorityLocalUrls = [
   '/local/manutencao-hidraulica-plano-piloto',
 ];
 
-const allUrls = [...new Set([...staticUrls, ...priorityLocalUrls])];
+const regionalServiceKeys = [
+  'manutencao-eletrica',
+  'manutencao-hidraulica',
+  'manutencao-eletronica',
+];
+
+const localitiesSource = fs.readFileSync(localitiesFile, 'utf8');
+const localitySlugs = [...localitiesSource.matchAll(/nome: '[^']+', slug: '([^']+)'/g)]
+  .map((match) => match[1]);
+const generatedLocalUrls = regionalServiceKeys.flatMap((service) =>
+  localitySlugs.map((locality) => `/local/${service}-${locality}`),
+);
+
+// Inclui todas as rotas locais geradas e as páginas prioritárias, sem duplicar URLs.
+const allUrls = [...new Set([...staticUrls, ...generatedLocalUrls, ...priorityLocalUrls])];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -42,4 +57,4 @@ if (!fs.existsSync(publicDir)) {
 
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemap);
 console.log(`✅ Sitemap canônico gerado em public/sitemap.xml (${allUrls.length} URLs)`);
-console.log(`📍 URLs locais prioritárias processadas: ${priorityLocalUrls.length}`);
+console.log(`📍 URLs locais geradas: ${generatedLocalUrls.length + priorityLocalUrls.length} (${allUrls.length - staticUrls.length} únicas)`);
