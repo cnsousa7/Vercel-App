@@ -104,7 +104,7 @@ export default function Footer() {
             <h3 className="cns-footer-heading text-xl font-bold mb-4">Contato</h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-2 text-gray-600 dark:text-gray-400"><Phone className="w-5 h-5 mt-0.5 flex-shrink-0" /><span>(61) 99274-3428</span></li>
-              <li className="flex items-start gap-2 text-gray-600 dark:text-gray-400"><MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" /><span>Brasília - DF</span></li>
+              <li className="flex items-start gap-2 text-gray-600 dark:text-gray-400"><MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" /><a href="https://maps.app.goo.gl/Fb2ZEqK4GDkb72mn9" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 dark:hover:text-cyan-300 hover:underline underline-offset-4 transition-colors" aria-label="Abrir a localização da Cnsousatec no Google Maps">Brasília - DF</a></li>
             </ul>
           </div>
         </div>
