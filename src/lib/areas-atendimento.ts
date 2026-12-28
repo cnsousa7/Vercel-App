@@ -59,4 +59,4 @@ export const localidadesAguasLindas = [
 ] as const;
 
 export const coberturaTerritorialResumo =
-  'Brasília, todas as Regiões Administrativas do Distrito Federal e Águas Lindas de Goiás';
+  'Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás';

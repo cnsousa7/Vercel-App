@@ -12,6 +12,10 @@ interface FAQProps {
   includeSchema?: boolean;
 }
 
+function safeJsonLd(value: unknown) {
+  return JSON.stringify(value).replace(/</g, '\\u003c');
+}
+
 export default function FAQ({ items, title = "Perguntas Frequentes", includeSchema = true }: FAQProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -33,7 +37,7 @@ export default function FAQ({ items, title = "Perguntas Frequentes", includeSche
       {includeSchema && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
         />
       )}
 

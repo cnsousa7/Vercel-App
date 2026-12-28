@@ -1,4 +1,5 @@
 import { CheckCircle, MapPin, Phone, Wrench } from 'lucide-react';
+import Link from 'next/link';
 import SEO from './SEO';
 import Header from './Header';
 import Footer from './Footer';
@@ -143,9 +144,9 @@ export default function LocalHydraulicServiceLanding({ content }: LocalHydraulic
                 <ul className="grid sm:grid-cols-2 gap-3">
                   {relatedLinks.map((link) => (
                     <li key={link.href}>
-                      <a className="text-cyan-700 dark:text-cyan-300 underline underline-offset-4" href={link.href}>
+                      <Link className="text-cyan-700 dark:text-cyan-300 underline underline-offset-4" href={link.href}>
                         {link.label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

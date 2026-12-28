@@ -10,6 +10,10 @@ interface BreadcrumbsProps {
   items: BreadcrumbItem[];
 }
 
+function safeJsonLd(value: unknown) {
+  return JSON.stringify(value).replace(/</g, '\\u003c');
+}
+
 export default function Breadcrumbs({ items }: BreadcrumbsProps) {
   const baseUrl = 'https://www.cnsousatec.com.br';
   
@@ -36,7 +40,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
     <nav className="flex py-4 text-gray-500 text-sm overflow-x-auto whitespace-nowrap" aria-label="Navegação estrutural">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <ol className="inline-flex items-center space-x-1 md:space-x-3">
         <li className="inline-flex items-center">
@@ -49,9 +53,10 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
           <li key={index}>
             <div className="flex items-center">
               <ChevronRight className="w-4 h-4 text-gray-400 mx-1" />
-              <Link
-                href={item.href}
-                className={`ml-1 md:ml-2 hover:text-blue-600 dark:hover:text-blue-400 transition-colors ${
+                <Link
+                  href={item.href}
+                  aria-current={index === items.length - 1 ? 'page' : undefined}
+                  className={`ml-1 md:ml-2 hover:text-blue-600 dark:hover:text-blue-400 transition-colors ${
                   index === items.length - 1 ? 'font-bold text-gray-900 dark:text-white' : ''
                 }`}
               >

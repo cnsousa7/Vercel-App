@@ -5,6 +5,7 @@ import Breadcrumbs from './Breadcrumbs';
 import ServiceSchema from './ServiceSchema';
 import FAQ, { type FAQItem } from './FAQ';
 import { CheckCircle, Droplet, Wrench } from 'lucide-react';
+import Link from 'next/link';
 import { CustomWhatsAppCta } from './cro/WhatsAppCta';
 import { PhoneCta } from './cro/PhoneCta';
 import { localidadesAguasLindas, regioesAdministrativasDf } from '../lib/areas-atendimento';
@@ -40,7 +41,7 @@ const hydraulicServiceAreas = [
   ...localidadesAguasLindas,
 ];
 
-const hydraulicServiceAreasText = 'Brasília, todas as Regiões Administrativas do Distrito Federal e Águas Lindas de Goiás';
+const hydraulicServiceAreasText = 'Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás';
 
 const ctaCopy: Record<string, { primary: string; secondary: string; phone: string }> = {
   encanador: {
@@ -176,9 +177,9 @@ export default function HydraulicServiceLanding({
                     .filter((page) => page.href !== `/servicos/${canonical.split('/').pop()}`)
                     .map((page) => (
                       <li key={page.href}>
-                        <a className="text-cyan-700 dark:text-cyan-300 underline underline-offset-4" href={page.href}>
+                        <Link className="text-cyan-700 dark:text-cyan-300 underline underline-offset-4" href={page.href}>
                           {page.label}
-                        </a>
+                        </Link>
                       </li>
                     ))}
                 </ul>

@@ -3,6 +3,8 @@ import Header from '../../components/Header';
 import ServiceSchema from '../../components/ServiceSchema';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import Footer from '../../components/Footer';
+import FAQ from '../../components/FAQ';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Zap, CheckCircle, Shield, Clock, Award } from 'lucide-react';
 import { ExpressQuoteCta, UrgentMaintenanceCta } from '../../components/cro/WhatsAppCta';
@@ -17,11 +19,11 @@ export default function ManutencaoEletrica() {
         canonical="https://www.cnsousatec.com.br/servicos/manutencao-eletrica"
       />
       <ServiceSchema 
-        name="Manutenção elétrica em Brasília, Distrito Federal e Águas Lindas de Goiás"
+        name="Manutenção elétrica em Brasília e nas regiões do Distrito Federal"
         serviceSlug="manutencao-eletrica"
         canonicalUrl="https://www.cnsousatec.com.br/servicos/manutencao-eletrica"
-        description="Serviços elétricos, reparos e manutenção predial em Brasília, no Distrito Federal e em Águas Lindas de Goiás."
-        serviceType="Electrical Engineering"
+        description="Serviços elétricos e reparos em Brasília, nas regiões do Distrito Federal e em Águas Lindas de Goiás."
+        serviceType="Manutenção elétrica"
         areaServed={['Brasília', 'Distrito Federal', 'Águas Lindas de Goiás', ...regioesAdministrativasDf]}
       />
 
@@ -189,7 +191,7 @@ export default function ManutencaoEletrica() {
                 </p>
 
                 <h2 className="text-3xl font-bold mb-6 mt-12 text-gray-900 dark:text-white">
-                  Atendimento em Brasília, no Distrito Federal e em Águas Lindas de Goiás
+                  Atendimento em Brasília, nas regiões do Distrito Federal e em Águas Lindas de Goiás
                 </h2>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
@@ -199,6 +201,38 @@ export default function ManutencaoEletrica() {
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
                   Envie pelo WhatsApp o tipo de serviço, a região e os sinais observados. A equipe poderá orientar os próximos passos e confirmar o escopo, o prazo e o orçamento conforme a solicitação.
                 </p>
+
+                <FAQ
+                  title="Dúvidas sobre manutenção elétrica"
+                  items={[
+                    {
+                      question: 'Quais serviços elétricos podem ser avaliados?',
+                      answer: 'A solicitação pode envolver quadros de distribuição, disjuntores, tomadas, iluminação, aterramento, SPDA, adequações e manutenção preventiva ou corretiva. O escopo depende das informações do imóvel e da avaliação necessária.',
+                    },
+                    {
+                      question: 'A CNSOUSATEC atende residências, comércios e condomínios?',
+                      answer: 'Sim. A solicitação pode ser avaliada para residências, lojas, empresas, condomínios e prédios comerciais em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás.',
+                    },
+                    {
+                      question: 'O que devo informar para solicitar uma avaliação elétrica?',
+                      answer: 'Informe a cidade ou região, o tipo de imóvel, o circuito ou equipamento afetado e os sinais observados. Em situações de risco, desligue a energia apenas se isso puder ser feito com segurança e aguarde orientação profissional.',
+                    },
+                    {
+                      question: 'O orçamento é informado antes do atendimento?',
+                      answer: 'A equipe avalia as informações iniciais e confirma a disponibilidade. O escopo, os materiais, o prazo e o orçamento dependem do diagnóstico de cada solicitação.',
+                    },
+                  ]}
+                />
+
+                <nav aria-label="Serviços relacionados de manutenção" className="mt-14 border-t border-gray-200 dark:border-gray-700 pt-8">
+                  <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Veja também</h2>
+                  <ul className="grid sm:grid-cols-2 gap-3">
+                    <li><Link href="/servicos/manutencao-hidraulica" className="text-blue-700 dark:text-blue-300 underline underline-offset-4">Manutenção hidráulica</Link></li>
+                    <li><Link href="/servicos/manutencao-eletronica" className="text-blue-700 dark:text-blue-300 underline underline-offset-4">Manutenção eletrônica</Link></li>
+                    <li><Link href="/servicos/encanador" className="text-blue-700 dark:text-blue-300 underline underline-offset-4">Encanador</Link></li>
+                    <li><Link href="/servicos/manutencao-hidraulica-predial" className="text-blue-700 dark:text-blue-300 underline underline-offset-4">Manutenção predial</Link></li>
+                  </ul>
+                </nav>
               </motion.div>
             </div>
           </div>

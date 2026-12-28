@@ -3,6 +3,8 @@ import Header from '../../components/Header';
 import ServiceSchema from '../../components/ServiceSchema';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import Footer from '../../components/Footer';
+import FAQ from '../../components/FAQ';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Cpu, CheckCircle, Wrench, Zap, Settings } from 'lucide-react';
 import { ExpressQuoteCta, UrgentMaintenanceCta } from '../../components/cro/WhatsAppCta';
@@ -13,7 +15,7 @@ export default function ManutencaoEletronica() {
     <>
       <SEO
         title="Manutenção Eletrônica em Brasília e no DF | CNSOUSATEC"
-        description="Manutenção eletrônica, reparo de placas, automação e sistemas de controle em Brasília e no Distrito Federal. Solicite uma avaliação pelo WhatsApp."
+        description="Manutenção eletrônica, reparo de placas, automação e sistemas de controle em Brasília, nas regiões do Distrito Federal e em Águas Lindas de Goiás."
         canonical="https://www.cnsousatec.com.br/servicos/manutencao-eletronica"
       />
       <ServiceSchema 
@@ -21,7 +23,7 @@ export default function ManutencaoEletronica() {
         serviceSlug="manutencao-eletronica"
         canonicalUrl="https://www.cnsousatec.com.br/servicos/manutencao-eletronica"
         description="Conserto de placas eletrônicas e manutenção de equipamentos em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás."
-        serviceType="Electronics Repair"
+        serviceType="Manutenção eletrônica"
         areaServed={['Brasília', 'Distrito Federal', 'Águas Lindas de Goiás', ...regioesAdministrativasDf]}
       />
 
@@ -149,7 +151,7 @@ export default function ManutencaoEletronica() {
                 </h2>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-                  A manutenção eletrônica exige conhecimento especializado, ferramentas adequadas e experiência prática. A Cnsousatec reúne todos esses elementos para oferecer um serviço de excelência aos seus clientes. Nossa equipe é formada por profissionais e engenheiros eletrônicos com certificações reconhecidas e experiência em diversos segmentos industriais.
+                  A manutenção eletrônica exige conhecimento especializado, ferramentas adequadas e experiência prática. A Cnsousatec recebe solicitações de diagnóstico, reparo e manutenção conforme o equipamento, o ambiente de operação e a disponibilidade do atendimento.
                 </p>
 
                 <div className="grid md:grid-cols-3 gap-6 mb-12">
@@ -207,12 +209,44 @@ export default function ManutencaoEletronica() {
                 </h2>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-                  A Cnsousatec atende todas as regiões administrativas do Distrito Federal, incluindo Brasília, Taguatinga, Ceilândia, Samambaia, Águas Claras, Guará, Sobradinho, Planaltina, Gama e demais localidades. Nossa frota está estrategicamente posicionada para garantir atendimento rápido e eficiente em qualquer região.
+                  A Cnsousatec recebe solicitações em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás. Informe a localidade, o tipo de equipamento e a urgência para que a equipe confirme a possibilidade de atendimento.
                 </p>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
                   Seja para o reparo de um único equipamento ou para a manutenção de todo o seu parque industrial, estamos prontos para atender sua necessidade com excelência, pontualidade e preços competitivos. Entre em contato conosco e solicite um orçamento sem compromisso. Nossa equipe de atendimento está pronta para esclarecer todas as suas dúvidas e oferecer a melhor solução para o seu caso.
                 </p>
+
+                <FAQ
+                  title="Dúvidas sobre manutenção eletrônica"
+                  items={[
+                    {
+                      question: 'Quais equipamentos eletrônicos podem ser avaliados?',
+                      answer: 'A solicitação pode envolver placas eletrônicas, inversores de frequência, fontes, nobreaks, CLPs, IHMs, sensores, instrumentos e sistemas de controle. A compatibilidade e o escopo devem ser confirmados conforme o equipamento.',
+                    },
+                    {
+                      question: 'A manutenção eletrônica atende empresas e indústrias?',
+                      answer: 'Sim. O atendimento pode ser avaliado para empresas, comércios, ambientes industriais e outros imóveis do Distrito Federal e de Águas Lindas de Goiás, conforme a disponibilidade da equipe.',
+                    },
+                    {
+                      question: 'O que devo enviar no primeiro contato?',
+                      answer: 'Informe a região, o equipamento, a marca ou modelo quando disponível, o sintoma observado e quando a falha começou. Fotos da identificação e vídeos do comportamento podem ajudar na triagem, quando for seguro enviá-los.',
+                    },
+                    {
+                      question: 'É possível solicitar manutenção preventiva?',
+                      answer: 'Sim. A necessidade pode ser avaliada para inspeções, limpeza, testes, substituição preventiva de componentes e acompanhamento periódico, conforme a criticidade e as condições de operação do equipamento.',
+                    },
+                  ]}
+                />
+
+                <nav aria-label="Serviços relacionados de manutenção" className="mt-14 border-t border-gray-200 dark:border-gray-700 pt-8">
+                  <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Veja também</h2>
+                  <ul className="grid sm:grid-cols-2 gap-3">
+                    <li><Link href="/servicos/manutencao-eletrica" className="text-purple-700 dark:text-purple-300 underline underline-offset-4">Manutenção elétrica</Link></li>
+                    <li><Link href="/servicos/manutencao-hidraulica" className="text-purple-700 dark:text-purple-300 underline underline-offset-4">Manutenção hidráulica</Link></li>
+                    <li><Link href="/servicos/manutencao-hidraulica-predial" className="text-purple-700 dark:text-purple-300 underline underline-offset-4">Manutenção predial</Link></li>
+                    <li><Link href="/servicos/instalacao-hidraulica" className="text-purple-700 dark:text-purple-300 underline underline-offset-4">Instalação hidráulica</Link></li>
+                  </ul>
+                </nav>
               </motion.div>
             </div>
           </div>

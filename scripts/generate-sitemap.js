@@ -18,9 +18,9 @@ const staticUrls = [
 ];
 
 const priorityLocalUrls = [
-  '/local/encanador-taguatinga',
+  '/local/encanador-taguatinga-centro',
   '/local/encanador-guara',
-  '/local/encanador-aguas-claras',
+  '/local/encanador-aguas-claras-sul',
   '/local/encanador-plano-piloto',
   '/local/manutencao-hidraulica-taguatinga-centro',
   '/local/manutencao-hidraulica-guara',

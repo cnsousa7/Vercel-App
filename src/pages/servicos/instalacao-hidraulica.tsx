@@ -6,7 +6,7 @@ export default function InstalacaoHidraulicaPage() {
       title="Instalação hidráulica em Brasília e no DF | CNSOUSATEC"
       description="Instalação hidráulica em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás. Solicite uma avaliação."
       canonical="https://www.cnsousatec.com.br/servicos/instalacao-hidraulica"
-      heading="Instalação hidráulica em Brasília, no Distrito Federal e em Águas Lindas de Goiás"
+      heading="Instalação hidráulica em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás"
       intro="Soluções para novos pontos de água, esgoto e adequações hidráulicas em residências, empresas, lojas e condomínios de Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás."
       services={[
         'Instalação e adequação de pontos de água e esgoto',

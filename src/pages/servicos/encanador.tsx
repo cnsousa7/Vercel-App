@@ -3,10 +3,10 @@ import HydraulicServiceLanding from '../../components/HydraulicServiceLanding';
 export default function EncanadorPage() {
   return (
     <HydraulicServiceLanding
-      title="Encanador em Brasília e no Distrito Federal | CNSOUSATEC"
-      description="Encanador para reparos hidráulicos em Brasília, todas as Regiões Administrativas do Distrito Federal e Águas Lindas de Goiás. Consulte a disponibilidade."
+      title="Encanador em Brasília e no DF | CNSOUSATEC"
+      description="Encanador para reparos hidráulicos em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás. Consulte a disponibilidade."
       canonical="https://www.cnsousatec.com.br/servicos/encanador"
-      heading="Encanador em Brasília, no Distrito Federal e em Águas Lindas de Goiás"
+      heading="Encanador em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás"
       intro="Orientação e atendimento para reparos hidráulicos em residências, comércios e condomínios de Brasília, nas 35 Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás, conforme a disponibilidade da equipe."
       services={[
         'Investigação de vazamentos aparentes e sinais de umidade',

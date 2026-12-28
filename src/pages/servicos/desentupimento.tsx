@@ -4,9 +4,9 @@ export default function DesentupimentoPage() {
   return (
     <HydraulicServiceLanding
       title="Desentupimento em Brasília e no DF | CNSOUSATEC"
-      description="Desentupimento em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás. Informe a região e a obstrução."
+      description="Desentupimento em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás. Informe a região e a obstrução."
       canonical="https://www.cnsousatec.com.br/servicos/desentupimento"
-      heading="Desentupimento em Brasília, no Distrito Federal e em Águas Lindas de Goiás"
+      heading="Desentupimento em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás"
       intro="Atendimento para obstruções em pias, ralos, vasos sanitários e tubulações de Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás, conforme a disponibilidade da equipe."
       services={[
         'Desentupimento de pias, ralos e sifões',

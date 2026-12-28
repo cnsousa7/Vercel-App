@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
+import Link from 'next/link';
 import { GetStaticPaths, GetStaticProps } from 'next';
 import { localidades, servicos, getLocalidadeBySlug } from '../../lib/localidades';
 import Header from '../../components/Header';
@@ -271,10 +272,10 @@ export default function LocalPage(props: LocalPageProps) {
                   ['/servicos/desentupimento', 'Desentupimento'],
                   ['/servicos/instalacao-hidraulica', 'Instalação hidráulica'],
                   ['/servicos/manutencao-hidraulica-predial', 'Manutenção predial'],
-                ].map(([href, label]) => (
-                  <a key={href} href={href} className="rounded-lg bg-white dark:bg-gray-900 px-4 py-3 text-cyan-800 dark:text-cyan-200 font-semibold underline underline-offset-4 shadow-sm">
+                  ].map(([href, label]) => (
+                  <Link key={href} href={href} className="rounded-lg bg-white dark:bg-gray-900 px-4 py-3 text-cyan-800 dark:text-cyan-200 font-semibold underline underline-offset-4 shadow-sm">
                     {label} em {localidadeNome}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>

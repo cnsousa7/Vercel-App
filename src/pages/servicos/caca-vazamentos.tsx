@@ -4,9 +4,9 @@ export default function CacaVazamentosPage() {
   return (
     <HydraulicServiceLanding
       title="Caça-vazamentos em Brasília e no DF | CNSOUSATEC"
-      description="Investigação de vazamentos em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás. Consulte a disponibilidade."
+      description="Investigação de vazamentos em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás. Consulte a disponibilidade."
       canonical="https://www.cnsousatec.com.br/servicos/caca-vazamentos"
-      heading="Caça-vazamentos em Brasília, no Distrito Federal e em Águas Lindas de Goiás"
+      heading="Caça-vazamentos em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás"
       intro="Investigação de sinais de vazamento em imóveis residenciais, comerciais e condomínios de Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás, conforme o caso informado."
       services={[
         'Investigação de manchas, umidade e infiltrações relacionadas à hidráulica',

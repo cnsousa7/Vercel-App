@@ -51,7 +51,7 @@ export default function LocalBusinessSchema({
   const displayName = serviceName && localityName
     ? `CNSOUSATEC - ${serviceName} em ${localityName}`
     : 'CNSOUSATEC - Manutenção Elétrica, Eletrônica e Hidráulica';
-  const localAreaName = localityName ? `${localityName}, ${uf}` : 'Brasília e Distrito Federal';
+  const localAreaName = localityName ? `${localityName}, ${uf}` : 'Brasília e regiões administrativas do Distrito Federal';
   const serviceUrl = serviceSlug && localitySlug
     ? `${siteUrl}/local/${serviceSlug}-${localitySlug}`
     : canonicalUrl;
@@ -80,7 +80,7 @@ export default function LocalBusinessSchema({
     '@id': localBusinessId,
     name: displayName,
     alternateName: ['Cnsousatec', 'CNSOUSATEC Brasília', 'CNSOUSATEC Manutenção'],
-    description: description || 'Serviços especializados de manutenção elétrica, eletrônica e hidráulica em Brasília, Distrito Federal e Águas Lindas de Goiás.',
+    description: description || 'Serviços especializados de manutenção elétrica, eletrônica e hidráulica em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás.',
     url: canonicalUrl,
     telephone: `+${WHATSAPP_NUMBER}`,
     logo: logoUrl,
