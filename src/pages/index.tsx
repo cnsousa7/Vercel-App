@@ -156,53 +156,47 @@ export default function Home() {
         <FAQ items={conversionFaq} />
 
         {/* Contact Section */}
-        <section id="contato" className="py-20 bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800/50 transition-colors duration-300 relative overflow-hidden">
-          {/* Animated background elements */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl animate-pulse"></div>
-            <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-green-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+        <section id="contato" className="cns-contact-section py-20 transition-colors duration-300 relative overflow-hidden">
+          <div className="cns-contact-orb cns-contact-orb-one" aria-hidden="true" />
+          <div className="cns-contact-orb cns-contact-orb-two" aria-hidden="true" />
+          <div className="cns-contact-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div className="cns-contact-rings pointer-events-none absolute inset-0" aria-hidden="true">
+            <span />
+            <span />
           </div>
           
           <div className="container mx-auto px-4 relative z-10">
-            <div className="text-center mb-16">
-              <h2 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 dark:from-blue-400 dark:to-blue-600 bg-clip-text text-transparent mb-6">Vamos Conversar?</h2>
+            <div className="cns-contact-heading text-center mb-16">
+              <span className="cns-contact-kicker">Conecte-se com a nossa equipe</span>
+              <h2 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-blue-400 dark:to-cyan-300 bg-clip-text text-transparent mb-6">Vamos Conversar?</h2>
               <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Estamos aqui para transformar suas ideias em soluções reais</p>
             </div>
             
             <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
               {/* Contact Info Card */}
-              <div className="group relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-700 rounded-[40px] blur-2xl opacity-20 group-hover:opacity-30 transition-opacity duration-500"></div>
-                <div className="relative bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl rounded-[40px] p-10 md:p-12 border border-white/20 dark:border-gray-700/20 shadow-2xl">
+              <div className="cns-liquid-card group relative">
+                <div className="cns-liquid-glow cns-liquid-glow-blue" aria-hidden="true" />
+                <div className="cns-liquid-card__inner relative p-10 md:p-12">
                   <h3 className="text-3xl md:text-4xl font-bold mb-8 text-gray-900 dark:text-white">Entre em Contato</h3>
                   <p className="text-gray-600 dark:text-gray-300 mb-12 text-lg">Informe sua necessidade para receber orientação sobre o serviço adequado.</p>
                   
                   <div className="space-y-6">
-                    {[
-                      { icon: <Phone className="w-6 h-6" />, text: "(61) 99274-3428", label: "Telefone" },
-                      { icon: <MapPin className="w-6 h-6" />, text: "Brasília - DF", label: "Localização" }
-                    ].map((item, i) => (
-                      <div
-                        key={i}
-                        className="flex items-center gap-5 group/item cursor-pointer"
-                      >
-                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white shadow-lg group-hover/item:shadow-xl transition-all group-hover/item:scale-110">
-                          {item.icon}
-                        </div>
-                        <div>
-                          <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold">{item.label}</p>
-                          <p className="text-lg font-semibold text-gray-900 dark:text-white">{item.text}</p>
-                        </div>
-                      </div>
-                    ))}
+                    <a href="tel:+5561992743428" className="cns-contact-detail group/item">
+                      <span className="cns-contact-icon"><Phone className="w-6 h-6" /></span>
+                      <span><span className="cns-contact-label">Telefone</span><span className="cns-contact-value">(61) 99274-3428</span></span>
+                    </a>
+                    <a href="https://maps.app.goo.gl/Fb2ZEqK4GDkb72mn9" target="_blank" rel="noopener noreferrer" className="cns-contact-detail group/item" aria-label="Abrir a localização da Cnsousatec no Google Maps">
+                      <span className="cns-contact-icon"><MapPin className="w-6 h-6" /></span>
+                      <span><span className="cns-contact-label">Localização</span><span className="cns-contact-value">Brasília - DF</span></span>
+                    </a>
                   </div>
                 </div>
               </div>
               
               {/* CTA Card */}
-              <div className="group relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-green-500 to-green-600 rounded-[40px] blur-2xl opacity-20 group-hover:opacity-30 transition-opacity duration-500"></div>
-                <div className="relative bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl rounded-[40px] p-10 md:p-12 border border-white/20 dark:border-gray-700/20 shadow-2xl flex flex-col justify-center">
+              <div className="cns-liquid-card cns-liquid-card--green group relative">
+                <div className="cns-liquid-glow cns-liquid-glow-green" aria-hidden="true" />
+                <div className="cns-liquid-card__inner relative p-10 md:p-12 flex flex-col justify-center">
                   <h3 className="text-3xl md:text-4xl font-bold mb-8 text-gray-900 dark:text-white">Mande uma Mensagem</h3>
                   <p className="text-gray-600 dark:text-gray-300 mb-10 text-lg leading-relaxed">
                     Prefere um atendimento instantâneo? Clique no botão abaixo e fale diretamente com nossa equipe pelo WhatsApp.

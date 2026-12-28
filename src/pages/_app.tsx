@@ -71,7 +71,12 @@ export default function App({ Component, pageProps }: AppProps) {
       enableSystem={true}
       storageKey="Cnsousatec-theme"
     >
-      <Component {...pageProps} />
+      <div className="cns-global-particles" aria-hidden="true">
+        {Array.from({ length: 20 }, (_, index) => <span key={index} />)}
+      </div>
+      <div className="cns-site-shell">
+        <Component {...pageProps} />
+      </div>
       <WhatsAppFloatingButton />
       <AssistantLauncher />
       <Script id="google-ads-gtag" strategy="lazyOnload">
