@@ -177,6 +177,85 @@
     transform: translateX(3px);
   }
 
+  .cns-testimonials-viewport {
+    position: relative;
+    height: 24rem;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  }
+
+  .cns-testimonials-viewport::before,
+  .cns-testimonials-viewport::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    width: 4.5rem;
+    pointer-events: none;
+  }
+
+  .cns-testimonials-viewport::before {
+    left: 0;
+    background: linear-gradient(to right, var(--background), transparent);
+  }
+
+  .cns-testimonials-viewport::after {
+    right: 0;
+    background: linear-gradient(to left, var(--background), transparent);
+  }
+
+  .cns-testimonials-horizontal-track {
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: max-content;
+    min-width: max-content;
+    height: 100%;
+    gap: 1.25rem;
+    align-items: stretch;
+    padding: 2.5rem 0;
+    animation: cns-testimonials-horizontal-scroll 34s linear infinite;
+    will-change: transform;
+  }
+
+  .cns-testimonials-viewport:hover .cns-testimonials-horizontal-track,
+  .cns-testimonials-viewport:focus-within .cns-testimonials-horizontal-track {
+    animation-play-state: paused;
+  }
+
+  .cns-testimonial-card {
+    position: relative;
+    flex: 0 0 min(31rem, 78vw);
+    width: min(31rem, 78vw);
+    min-height: 19rem;
+    padding: 2rem;
+    border: 1px solid rgb(255 255 255 / 24%);
+    border-radius: 1.25rem;
+    background: linear-gradient(135deg, rgb(255 255 255 / 18%), rgb(255 255 255 / 7%));
+    box-shadow: 0 20px 50px rgb(2 8 23 / 14%), inset 0 1px rgb(255 255 255 / 16%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    backdrop-filter: blur(18px) saturate(135%);
+  }
+
+  .dark .cns-testimonial-card {
+    border-color: rgb(148 163 184 / 24%);
+    background: linear-gradient(135deg, rgb(30 41 59 / 58%), rgb(15 23 42 / 38%));
+    box-shadow: 0 20px 50px rgb(2 8 23 / 24%), inset 0 1px rgb(255 255 255 / 10%);
+  }
+
+  @keyframes cns-testimonials-horizontal-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 640px) {
+    .cns-testimonials-viewport { height: 23rem; }
+    .cns-testimonials-horizontal-track { gap: 1rem; }
+    .cns-testimonial-card { flex-basis: 84vw; width: 84vw; min-height: 18rem; padding: 1.5rem; }
+  }
+
   @keyframes cns-menu-in {
     from { opacity: 0; transform: translateY(-6px); }
     to { opacity: 1; transform: translateY(0); }

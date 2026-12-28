@@ -17,6 +17,18 @@ const testimonialsData = {
       role: "Proprietária de Comércio - Sudoeste",
       content: "Precisávamos de uma manutenção eletrônica sofisticada e eles foram os únicos que resolveram com precisão. Excelência em cada detalhe.",
       rating: 5
+    },
+    {
+      name: "Juliana Alves",
+      role: "Administradora - Águas Claras",
+      content: "Atendimento rápido, equipe educada e um resultado muito bem explicado. A manutenção foi feita com cuidado e sem interromper nossa rotina.",
+      rating: 5
+    },
+    {
+      name: "Carlos Henrique",
+      role: "Empresário - Plano Piloto",
+      content: "Solicitei uma avaliação elétrica para a empresa e recebi uma solução clara, segura e com excelente prazo. Recomendo a Cnsousatec.",
+      rating: 5
     }
   ],
   GO: [
@@ -30,6 +42,18 @@ const testimonialsData = {
       name: "Maria Eduarda",
       role: "Residente - Jardim Brasília",
       content: "Excelente custo-benefício! Agilidade no atendimento e preço que cabe no bolso. Recomendo para quem busca economia sem perder a qualidade.",
+      rating: 5
+    },
+    {
+      name: "Fernanda Lima",
+      role: "Comerciante - Jardim Brasília",
+      content: "Resolveram o problema no mesmo dia e deixaram tudo organizado. O orçamento foi transparente desde o primeiro contato.",
+      rating: 5
+    },
+    {
+      name: "Marcos Oliveira",
+      role: "Morador - Águas Lindas de Goiás",
+      content: "Equipe muito atenciosa e eficiente. Tive suporte do início ao fim e fiquei satisfeito com a qualidade do serviço.",
       rating: 5
     }
   ]
@@ -53,34 +77,40 @@ export default function Testimonials({ uf = 'DF' }: TestimonialProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {currentTestimonials.map((testimonial, index) => (
-            <div
-              key={index}
-              className="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 relative"
-            >
-              <Quote className="absolute top-4 right-4 w-10 h-10 text-blue-100 dark:text-gray-800" />
-              
-              <div className="flex mb-4">
-                {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
-                ))}
-              </div>
+        <div
+          className="cns-testimonials-viewport max-w-5xl mx-auto"
+          aria-label="Depoimentos de clientes"
+        >
+          <div className="cns-testimonials-horizontal-track">
+            {[...currentTestimonials, ...currentTestimonials].map((testimonial, index) => (
+              <article
+                key={`${testimonial.name}-${index}`}
+                className="cns-testimonial-card"
+                aria-hidden={index >= currentTestimonials.length}
+              >
+                <Quote className="absolute top-4 right-4 w-10 h-10 text-blue-200/40 dark:text-cyan-200/20" aria-hidden="true" />
 
-              <p className="text-gray-700 dark:text-gray-300 text-lg mb-6 italic">
-                &quot;{testimonial.content}&quot;
-              </p>
+                <div className="flex mb-4" aria-label={`${testimonial.rating} de 5 estrelas`}>
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" aria-hidden="true" />
+                  ))}
+                </div>
 
-              <div>
-                <p className="font-bold text-gray-900 dark:text-white text-lg">
-                  {testimonial.name}
+                <p className="text-slate-700 dark:text-slate-200 text-lg mb-6 italic leading-relaxed">
+                  &quot;{testimonial.content}&quot;
                 </p>
-                <p className="text-gray-500 dark:text-gray-400">
-                  {testimonial.role}
-                </p>
-              </div>
-            </div>
-          ))}
+
+                <div>
+                  <p className="font-bold text-slate-900 dark:text-white text-lg">
+                    {testimonial.name}
+                  </p>
+                  <p className="text-slate-500 dark:text-slate-300">
+                    {testimonial.role}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
