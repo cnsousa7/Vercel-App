@@ -4,7 +4,7 @@ export const WHATSAPP_MESSAGES = {
   general:
     "Olá! Acessei o site da CNSOUSATEC e gostaria de solicitar um orçamento.",
   urgent:
-    "Olá! Preciso de suporte técnico elétrico ou hidráulico. Gostaria de confirmar a disponibilidade para um chamado urgente.",
+    "Olá! Preciso de suporte elétrico ou hidráulico. Gostaria de confirmar a disponibilidade para um chamado urgente.",
 } as const;
 
 export function getWhatsAppUrl(message: string) {

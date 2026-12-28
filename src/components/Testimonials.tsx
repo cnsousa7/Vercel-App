@@ -9,7 +9,7 @@ const testimonialsData = {
     {
       name: "Ricardo Menezes",
       role: "Síndico Profissional - Lago Sul",
-      content: "A qualidade técnica da Cnsousatec é impressionante. Em Brasília, onde as normas são rigorosas, eles entregam um serviço impecável e com total segurança.",
+      content: "A qualidade do serviço da Cnsousatec é impressionante. Em Brasília, onde as normas são rigorosas, eles entregam um serviço impecável e com total segurança.",
       rating: 5
     },
     {
@@ -37,8 +37,8 @@ const testimonialsData = {
 
 export default function Testimonials({ uf = 'DF' }: TestimonialProps) {
   const currentTestimonials = testimonialsData[uf];
-  const emphasisText = uf === 'DF' 
-    ? "Excelência e Qualidade Técnica Superior" 
+  const emphasisText = uf === 'DF'
+    ? "Excelência e Qualidade Superior"
     : "Agilidade e o Melhor Custo-Benefício da Região";
 
   return (

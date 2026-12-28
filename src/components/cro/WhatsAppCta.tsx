@@ -82,7 +82,7 @@ export function UrgentMaintenanceCta({ className = "" }: { className?: string })
       className={`cns-whatsapp-cta--urgent ${className}`.trim()}
       href={getUrgentWhatsAppUrl()}
     >
-      Solicitar suporte técnico
+      Solicitar suporte
     </WhatsAppCta>
   );
 }

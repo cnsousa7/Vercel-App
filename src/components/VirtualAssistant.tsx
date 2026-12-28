@@ -62,7 +62,7 @@ const propertyOptions = [
   {
     id: 'condominio',
     label: 'Condomínio ou área comum',
-    description: 'Prédio, portaria, garagem, área técnica ou administração.',
+    description: 'Prédio, portaria, garagem, área comum ou administração.',
   },
   {
     id: 'saude',
@@ -151,7 +151,7 @@ function createWhatsAppUrl(
     `Situação: ${issue}.`,
     `Prioridade: ${urgency}.`,
     `Melhor disponibilidade: ${availability}.`,
-    photoUrl ? `Foto técnica enviada: ${photoUrl}` : 'Foto técnica: não enviada.',
+    photoUrl ? `Foto enviada: ${photoUrl}` : 'Foto não enviada.',
     'Gostaria de acionar um especialista para este atendimento.',
   ].join(' ');
 
@@ -331,7 +331,7 @@ export default function VirtualAssistant() {
       {
         id: 'bot-photo',
         sender: 'bot',
-        text: 'Se puder, envie uma foto técnica do problema. Ela é opcional, mas pode ajudar o especialista a chegar mais preparado.',
+        text: 'Se puder, envie uma foto do problema. Ela é opcional, mas pode ajudar o especialista a chegar mais preparado.',
       },
     ]);
   };
@@ -345,7 +345,7 @@ export default function VirtualAssistant() {
         id: 'bot-transfer',
         sender: 'bot' as const,
         text: photoUrl
-          ? 'Foto técnica anexada. Seu pedido foi organizado com as informações que aceleram a triagem. Toque abaixo para falar com um especialista.'
+          ? 'Foto anexada. Seu pedido foi organizado com as informações que aceleram a triagem. Toque abaixo para falar com um especialista.'
           : 'Pronto. Seu pedido foi organizado com as informações que aceleram a triagem. Toque abaixo para falar com um especialista da CNSOUSATEC.',
       },
     ]);
@@ -400,7 +400,7 @@ export default function VirtualAssistant() {
         {
           id: 'bot-photo-confirmed',
           sender: 'bot',
-          text: 'Foto recebida. O link será incluído no resumo para que a equipe técnica possa consultar a evidência.',
+          text: 'Foto recebida. O link será incluído no resumo para que a equipe possa consultar a evidência.',
         },
       ]);
     } catch (error) {
@@ -576,7 +576,7 @@ export default function VirtualAssistant() {
                   {isUploadingPhoto ? 'Enviando foto...' : photoUrl ? 'Enviar outra foto' : 'Adicionar foto do problema'}
                 </button>
                 <p className="virtual-assistant-photo-help">
-                  Opcional. JPEG, PNG ou WebP de até 5 MB. Envie apenas a área técnica: não inclua pessoas, pacientes, documentos ou dados pessoais.
+                  Opcional. JPEG, PNG ou WebP de até 5 MB. Envie apenas a área do problema: não inclua pessoas, pacientes, documentos ou dados pessoais.
                 </p>
                 {photoError && <p className="virtual-assistant-photo-error" role="alert">{photoError}</p>}
                 {photoUrl && <p className="virtual-assistant-photo-success">Foto anexada: {photoName}</p>}
@@ -602,7 +602,7 @@ export default function VirtualAssistant() {
                   <div>
                     <strong>Resumo do atendimento</strong>
                     <span>{selectedServiceLabel} · {selectedLocationLabel} · {selectedUrgencyLabel}</span>
-                    <small>{photoUrl ? 'Foto técnica anexada ao encaminhamento.' : 'Sem foto técnica anexada.'}</small>
+                    <small>{photoUrl ? 'Foto anexada ao encaminhamento.' : 'Sem foto anexada.'}</small>
                   </div>
                 </div>
                 <a

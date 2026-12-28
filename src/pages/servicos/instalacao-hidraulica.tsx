@@ -19,7 +19,7 @@ export default function InstalacaoHidraulicaPage() {
       guidanceTitle="Planeje a instalação"
       guidance={[
         'Para uma avaliação inicial, informe o endereço ou região, o tipo de imóvel, os pontos que precisam ser criados ou alterados e se a instalação faz parte de uma reforma. Fotos, medidas e uma descrição do objetivo ajudam a entender o escopo.',
-        'Cada obra possui necessidades próprias. Materiais, prazo, orçamento e etapas devem ser definidos após a análise das informações e, quando necessário, uma visita técnica.',
+        'Cada obra possui necessidades próprias. Materiais, prazo, orçamento e etapas devem ser definidos após a análise das informações e, quando necessário, uma visita.',
       ]}
       whatsappMessage="Olá! Preciso de instalação ou adequação hidráulica. Minha cidade ou região é: ____. O imóvel é: ____. Preciso fazer: ____. Gostaria de solicitar uma avaliação."
       serviceKey="instalacao-hidraulica"

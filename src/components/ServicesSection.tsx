@@ -43,10 +43,11 @@ export default function ServicesSection({ uf = 'DF' }: ServicesSectionProps) {
   ];
 
   return (
-    <section id="servicos" className="py-20 bg-gray-50 dark:bg-gray-800 transition-colors duration-300">
-      <div className="container mx-auto px-4">
+    <section id="servicos" className="cns-soft-section py-20 transition-colors duration-300">
+      <div className="container mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900 dark:text-white">Nossos Serviços</h2>
+          <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-300">Soluções por especialidade</p>
+          <h2 className="text-3xl font-black tracking-tight text-gray-900 dark:text-white md:text-4xl">Nossos Serviços</h2>
           <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto text-lg">
             {isDF 
               ? "Serviços organizados por especialidade para residências, comércios, condomínios e empresas do Distrito Federal."
@@ -58,14 +59,15 @@ export default function ServicesSection({ uf = 'DF' }: ServicesSectionProps) {
           {services.map((service, index) => (
             <div
               key={index}
-              className="cns-service-card group bg-white dark:bg-gray-900 rounded-xl shadow-lg transition-all duration-200 border border-gray-100 dark:border-gray-700 overflow-hidden"
+              className="cns-service-card cns-glass-strong group overflow-hidden rounded-3xl shadow-xl shadow-slate-900/5 transition-all duration-200 hover:-translate-y-1 hover:shadow-2xl hover:shadow-cyan-900/10"
             >
               <Link
                 href={service.link}
                 className="block rounded-t-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500 focus-visible:ring-inset"
                 aria-label={`Saiba mais sobre ${service.title.toLowerCase()}`}
               >
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative h-52 overflow-hidden sm:h-56">
+                  <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
                   <Image
                     src={service.image}
                     alt={service.imageAlt}
@@ -74,17 +76,17 @@ export default function ServicesSection({ uf = 'DF' }: ServicesSectionProps) {
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 </div>
-                <div className="p-8 pb-4">
-                  <div className="mb-6">{service.icon}</div>
-                  <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">{service.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300 mb-6 min-h-[80px]">{service.desc}</p>
+                <div className="p-6 pb-4 sm:p-8 sm:pb-4">
+                  <div className="mb-5 inline-flex rounded-2xl bg-cyan-50 p-3 dark:bg-cyan-950/50">{service.icon}</div>
+                  <h3 className="mb-3 text-2xl font-black text-gray-900 dark:text-white">{service.title}</h3>
+                  <p className="mb-6 min-h-[80px] leading-relaxed text-gray-600 dark:text-gray-300">{service.desc}</p>
                   <span className="cns-service-card__link text-blue-700 dark:text-blue-300 font-semibold inline-flex items-center gap-2 group-hover:underline">
                     Saiba mais sobre {service.title.toLowerCase()} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
               </Link>
               {service.title === 'Manutenção Hidráulica' && (
-                <div className="px-8 pb-8 pt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Serviços hidráulicos específicos">
+                <div className="flex flex-wrap gap-x-4 gap-y-2 px-6 pb-8 pt-2 text-sm sm:px-8" aria-label="Serviços hidráulicos específicos">
                   <span className="sr-only">Serviços hidráulicos específicos:</span>
                   <Link href="/servicos/encanador" className="text-cyan-700 dark:text-cyan-300 underline underline-offset-4">Encanador</Link>
                   <Link href="/servicos/caca-vazamentos" className="text-cyan-700 dark:text-cyan-300 underline underline-offset-4">Vazamentos</Link>

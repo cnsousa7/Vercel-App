@@ -71,7 +71,7 @@ export default function ManutencaoEletronica() {
                 </h2>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-                  A <strong>Cnsousatec</strong> é especializada em manutenção eletrônica, oferecendo serviços de alta qualidade para empresas que dependem de equipamentos eletrônicos e sistemas automatizados em suas operações. Nossa equipe técnica possui vasta experiência no diagnóstico, reparo e manutenção de uma ampla gama de dispositivos eletrônicos, desde equipamentos simples até sistemas complexos de automação industrial.
+                  A <strong>Cnsousatec</strong> é especializada em manutenção eletrônica, oferecendo serviços de alta qualidade para empresas que dependem de equipamentos eletrônicos e sistemas automatizados em suas operações. Nossa equipe tem vasta experiência no diagnóstico, reparo e manutenção de uma ampla gama de dispositivos eletrônicos, desde equipamentos simples até sistemas complexos de automação industrial.
                 </p>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
@@ -149,7 +149,7 @@ export default function ManutencaoEletronica() {
                 </h2>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-                  A manutenção eletrônica exige conhecimento técnico especializado, ferramentas adequadas e experiência prática. A Cnsousatec reúne todos esses elementos para oferecer um serviço de excelência aos seus clientes. Nossa equipe é formada por técnicos e engenheiros eletrônicos com certificações reconhecidas e experiência em diversos segmentos industriais.
+                  A manutenção eletrônica exige conhecimento especializado, ferramentas adequadas e experiência prática. A Cnsousatec reúne todos esses elementos para oferecer um serviço de excelência aos seus clientes. Nossa equipe é formada por profissionais e engenheiros eletrônicos com certificações reconhecidas e experiência em diversos segmentos industriais.
                 </p>
 
                 <div className="grid md:grid-cols-3 gap-6 mb-12">
@@ -199,7 +199,7 @@ export default function ManutencaoEletronica() {
                 </p>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-                  Nossa equipe está capacitada para realizar programação e parametrização de equipamentos, troubleshooting de redes industriais, atualização de software e integração de novos dispositivos aos sistemas existentes. Oferecemos suporte técnico especializado para garantir que seus processos automatizados operem com máxima eficiência e confiabilidade.
+                  Nossa equipe está capacitada para realizar programação e parametrização de equipamentos, troubleshooting de redes industriais, atualização de software e integração de novos dispositivos aos sistemas existentes. Oferecemos suporte especializado para garantir que seus processos automatizados operem com máxima eficiência e confiabilidade.
                 </p>
 
                 <h2 className="text-3xl font-bold mb-6 mt-12 text-gray-900 dark:text-white">

@@ -240,7 +240,7 @@ export default function LocalPage(props: LocalPageProps) {
                   </h3>
                   <p className="text-lg text-gray-700 dark:text-gray-300 mb-4">
                     A Cnsousatec possui equipes móveis prontas para atender {localidadeNome} com agilidade. 
-                    Entre em contato agora mesmo e agende uma visita técnica.
+                    Entre em contato agora mesmo e agende uma visita.
                   </p>
                   <a
                     href={getLocalityWhatsAppUrl(localidadeNome, servicoNome)}
@@ -393,7 +393,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 
   const servicoBase = servicos[servicoKey as keyof typeof servicos] || 'Serviço';
   const popularTerm = servicoKey === 'manutencao-eletrica' ? 'Eletricista' :
-                      servicoKey === 'manutencao-eletronica' ? 'Técnico em Eletrônica' :
+                      servicoKey === 'manutencao-eletronica' ? 'Serviços de Eletrônica' :
                       servicoKey === 'manutencao-hidraulica' ? 'Manutenção Hidráulica' : 'Encanador e Desentupidora';
   const servicoNome = servicoKey === 'manutencao-hidraulica'
     ? popularTerm

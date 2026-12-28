@@ -232,7 +232,7 @@ export default function Footer() {
           </div>
 
           <p className="text-center text-xs text-gray-600 dark:text-gray-400 mt-10">
-              Atendimento técnico em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás, conforme a disponibilidade da equipe.
+              Atendimento em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás, conforme a disponibilidade da equipe.
           </p>
         </div>
 
