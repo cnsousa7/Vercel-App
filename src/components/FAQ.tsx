@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, HelpCircle } from 'lucide-react';
 import { useState } from 'react';
 
 export interface FAQItem {
@@ -29,40 +29,70 @@ export default function FAQ({ items, title = "Perguntas Frequentes", includeSche
   };
 
   return (
-    <section className="py-16 bg-gray-50 dark:bg-gray-800/50 transition-colors duration-300">
+    <section className="cns-faq-section py-20 transition-colors duration-300">
       {includeSchema && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
-      <div className="container mx-auto px-4 max-w-3xl">
-        <h2 className="text-3xl font-bold mb-12 text-center text-gray-900 dark:text-white">{title}</h2>
-        <div className="space-y-4">
-          {items.map((item, index) => (
-            <div key={index} className="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-              <button
-                id={`faq-question-${index}`}
-                onClick={() => setActiveIndex(activeIndex === index ? null : index)}
-                aria-expanded={activeIndex === index}
-                aria-controls={`faq-answer-${index}`}
-                className="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+
+      <div className="cns-faq-orb cns-faq-orb-one" aria-hidden="true" />
+      <div className="cns-faq-orb cns-faq-orb-two" aria-hidden="true" />
+
+      <div className="container mx-auto px-4 max-w-4xl relative z-10">
+        <div className="text-center mb-12">
+          <span className="cns-faq-eyebrow">
+            <HelpCircle className="w-4 h-4" aria-hidden="true" />
+            Tire suas dúvidas
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold mt-5 text-gray-900 dark:text-white">
+            {title}
+          </h2>
+          <p className="text-gray-600 dark:text-gray-300 mt-4 max-w-2xl mx-auto">
+            Informações claras para você escolher o próximo passo com segurança.
+          </p>
+        </div>
+
+        <div className="space-y-4" role="list">
+          {items.map((item, index) => {
+            const isActive = activeIndex === index;
+
+            return (
+              <div
+                key={index}
+                role="listitem"
+                className={`cns-faq-card ${isActive ? 'is-active' : ''}`}
               >
-                <span className="font-semibold text-gray-900 dark:text-white">{item.question}</span>
-                <ChevronDown className={`w-5 h-5 text-gray-500 transition-transform ${activeIndex === index ? 'rotate-180' : ''}`} />
-              </button>
-              {activeIndex === index && (
-                <div
-                  id={`faq-answer-${index}`}
-                  role="region"
-                  aria-labelledby={`faq-question-${index}`}
-                  className="px-6 pb-4 text-gray-600 dark:text-gray-400"
+                <button
+                  id={`faq-question-${index}`}
+                  onClick={() => setActiveIndex(isActive ? null : index)}
+                  aria-expanded={isActive}
+                  aria-controls={`faq-answer-${index}`}
+                  className="cns-faq-trigger"
                 >
-                  <p className="pt-2 border-t border-gray-100 dark:border-gray-700">{item.answer}</p>
-                </div>
-              )}
-            </div>
-          ))}
+                  <span className="cns-faq-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="font-semibold text-gray-900 dark:text-white text-left flex-1">
+                    {item.question}
+                  </span>
+                  <span className="cns-faq-chevron" aria-hidden="true">
+                    <ChevronDown className="w-5 h-5" />
+                  </span>
+                </button>
+
+                {isActive && (
+                  <div
+                    id={`faq-answer-${index}`}
+                    role="region"
+                    aria-labelledby={`faq-question-${index}`}
+                    className="cns-faq-answer"
+                  >
+                    <p>{item.answer}</p>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
