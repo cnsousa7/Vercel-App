@@ -8,58 +8,28 @@ import { ThemeProvider } from 'next-themes';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { initGA, logPageView } from '../lib/analytics';
-import { Analytics } from '@vercel/analytics/react';
-import { SpeedInsights } from '@vercel/speed-insights/next';
 import Script from 'next/script';
+import AssistantLauncher from '../components/AssistantLauncher';
+
+const DeferredAnalytics = dynamic(() => import('@vercel/analytics/react').then((module) => module.Analytics), {
+  ssr: false,
+});
+const DeferredSpeedInsights = dynamic(() => import('@vercel/speed-insights/next').then((module) => module.SpeedInsights), {
+  ssr: false,
+});
 
 const GOOGLE_ADS_ID = 'AW-18231540361';
 
-const VirtualAssistant = dynamic(() => import('../components/VirtualAssistant'), {
-  ssr: false,
-  loading: () => null,
-});
-
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
-  const [assistantReady, setAssistantReady] = useState(false);
+  const [observabilityReady, setObservabilityReady] = useState(false);
 
   useEffect(() => {
     const loadAnalytics = () => initGA();
-    const idleWindow = window as Window & {
-      requestIdleCallback?: (callback: () => void) => number;
-      cancelIdleCallback?: (handle: number) => void;
-    };
-    const usesIdleCallback = typeof idleWindow.requestIdleCallback === 'function';
-    const idleHandle = idleWindow.requestIdleCallback
-      ? idleWindow.requestIdleCallback(loadAnalytics)
-      : window.setTimeout(loadAnalytics, 2000);
+    const analyticsHandle = window.setTimeout(loadAnalytics, 8000);
 
     return () => {
-      if (usesIdleCallback && idleWindow.cancelIdleCallback) {
-        idleWindow.cancelIdleCallback(idleHandle);
-      } else {
-        window.clearTimeout(idleHandle);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    const enableAssistant = () => setAssistantReady(true);
-    const idleWindow = window as Window & {
-      requestIdleCallback?: (callback: () => void) => number;
-      cancelIdleCallback?: (handle: number) => void;
-    };
-    const usesIdleCallback = typeof idleWindow.requestIdleCallback === 'function';
-    const idleHandle = idleWindow.requestIdleCallback
-      ? idleWindow.requestIdleCallback(enableAssistant)
-      : window.setTimeout(enableAssistant, 2500);
-
-    return () => {
-      if (usesIdleCallback && idleWindow.cancelIdleCallback) {
-        idleWindow.cancelIdleCallback(idleHandle);
-      } else {
-        window.clearTimeout(idleHandle);
-      }
+      window.clearTimeout(analyticsHandle);
     };
   }, []);
 
@@ -74,6 +44,26 @@ export default function App({ Component, pageProps }: AppProps) {
     };
   }, [router.events]);
 
+  useEffect(() => {
+    const enableObservability = () => setObservabilityReady(true);
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+    const usesIdleCallback = typeof idleWindow.requestIdleCallback === 'function';
+    const idleHandle = idleWindow.requestIdleCallback
+      ? idleWindow.requestIdleCallback(enableObservability)
+      : window.setTimeout(enableObservability, 3500);
+
+    return () => {
+      if (usesIdleCallback && idleWindow.cancelIdleCallback) {
+        idleWindow.cancelIdleCallback(idleHandle);
+      } else {
+        window.clearTimeout(idleHandle);
+      }
+    };
+  }, []);
+
   return (
     <ThemeProvider 
       attribute="class" 
@@ -83,8 +73,8 @@ export default function App({ Component, pageProps }: AppProps) {
     >
       <Component {...pageProps} />
       <WhatsAppFloatingButton />
-      {assistantReady && <VirtualAssistant />}
-      <Script id="google-ads-gtag" strategy="afterInteractive">
+      <AssistantLauncher />
+      <Script id="google-ads-gtag" strategy="lazyOnload">
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
@@ -95,10 +85,10 @@ export default function App({ Component, pageProps }: AppProps) {
       <Script
         id="google-ads-script"
         src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
-      <Analytics />
-      <SpeedInsights />
+      {observabilityReady && <DeferredAnalytics />}
+      {observabilityReady && <DeferredSpeedInsights />}
     </ThemeProvider>
   );
 }

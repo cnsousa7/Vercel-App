@@ -176,8 +176,8 @@ function OptionButton({
   );
 }
 
-export default function VirtualAssistant() {
-  const [isOpen, setIsOpen] = useState(false);
+export default function VirtualAssistant({ initialOpen = false }: { initialOpen?: boolean }) {
+  const [isOpen, setIsOpen] = useState(initialOpen);
   const [step, setStep] = useState<ConversationStep>('service');
   const [service, setService] = useState<ServiceId | null>(null);
   const [location, setLocation] = useState<LocationId | null>(null);

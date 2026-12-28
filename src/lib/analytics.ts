@@ -1,29 +1,55 @@
-import ReactGA from 'react-ga4';
-
 export const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_ID || '';
+
+type ReactGAModule = typeof import('react-ga4');
+let reactGAPromise: Promise<ReactGAModule['default']> | null = null;
+let reactGAInitialized = false;
+
+const loadReactGA = () => {
+  if (!reactGAPromise) {
+    reactGAPromise = import('react-ga4').then((module) => module.default);
+  }
+
+  return reactGAPromise;
+};
+
+const getConfiguredReactGA = () => {
+  return loadReactGA().then((ReactGA) => {
+    if (!reactGAInitialized) {
+      ReactGA.initialize(GA_TRACKING_ID);
+      reactGAInitialized = true;
+    }
+
+    return ReactGA;
+  });
+};
 
 type AnalyticsParamValue = string | number | boolean | undefined;
 export type AnalyticsParams = Record<string, AnalyticsParamValue>;
 
 export const initGA = () => {
-  if (GA_TRACKING_ID) {
-    ReactGA.initialize(GA_TRACKING_ID);
-  }
+  if (!GA_TRACKING_ID) return;
+
+  void getConfiguredReactGA();
 };
 
 export const logPageView = (url: string) => {
-  if (GA_TRACKING_ID) {
+  if (!GA_TRACKING_ID) return;
+
+  void getConfiguredReactGA().then((ReactGA) => {
     ReactGA.send({ hitType: 'pageview', page: url });
-  }
+  });
 };
 
 export const logEvent = (eventName: string, params: AnalyticsParams = {}) => {
-  if (GA_TRACKING_ID) {
-    const cleanParams = Object.fromEntries(
-      Object.entries(params).filter(([, value]) => value !== undefined),
-    );
+  if (!GA_TRACKING_ID) return;
+
+  const cleanParams = Object.fromEntries(
+    Object.entries(params).filter(([, value]) => value !== undefined),
+  );
+
+  void getConfiguredReactGA().then((ReactGA) => {
     ReactGA.event(eventName, cleanParams);
-  }
+  });
 };
 
 export type WhatsAppClickContext = {

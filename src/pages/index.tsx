@@ -1,13 +1,15 @@
 import { CheckCircle2, Phone, MapPin } from 'lucide-react';
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import { UrgentMaintenanceCta, ExpressQuoteCta } from '../components/cro/WhatsAppCta';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import Testimonials from '../components/Testimonials';
-import ServicesSection from '../components/ServicesSection';
 import SchemaLocalBusiness from '../components/SchemaLocalBusiness';
 import SEO from '../components/SEO';
-import FAQ from '../components/FAQ';
+
+const ServicesSection = dynamic(() => import('../components/ServicesSection'));
+const Testimonials = dynamic(() => import('../components/Testimonials'));
+const FAQ = dynamic(() => import('../components/FAQ'));
 
 const conversionFaq = [
   {
@@ -54,10 +56,11 @@ export default function Home() {
         {/* Hero Section */}
         <section className="cns-hero relative isolate overflow-hidden bg-slate-950 py-16 transition-colors duration-300 sm:py-24">
           <Image
-            src="/CNSOUSATEC-hero-logo.jpeg"
+            src="/CNSOUSATEC-hero-logo.webp"
             alt=""
             fill
             priority
+            fetchPriority="high"
             sizes="100vw"
             aria-hidden="true"
             className="pointer-events-none object-cover object-center opacity-35 mix-blend-screen"
