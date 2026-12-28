@@ -69,6 +69,13 @@ export default function Home() {
           <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-cyan-400/25 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-blue-600/30 blur-3xl" />
           <div className="cns-grid-bg pointer-events-none absolute inset-0 opacity-40" />
+          <div className="cns-hero-depth pointer-events-none absolute inset-0" aria-hidden="true">
+            <div className="cns-hero-ring cns-hero-ring-one" />
+            <div className="cns-hero-ring cns-hero-ring-two" />
+            <div className="cns-hero-particles">
+              {Array.from({ length: 16 }, (_, index) => <span key={index} />)}
+            </div>
+          </div>
           <div className="container relative z-10 mx-auto">
             <div className="cns-hero__content mx-auto max-w-5xl text-center text-white">
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-white/10 px-4 py-2 text-sm font-semibold text-cyan-100 backdrop-blur-md">
