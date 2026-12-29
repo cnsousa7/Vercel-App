@@ -51,6 +51,7 @@ export default function Testimonials({ uf = 'DF' }: TestimonialProps) {
 
         <div
           className="cns-testimonials-viewport max-w-5xl mx-auto"
+          role="region"
           aria-label="Avaliações reais de clientes no Google"
         >
           <div className="cns-testimonials-horizontal-track">
@@ -62,7 +63,8 @@ export default function Testimonials({ uf = 'DF' }: TestimonialProps) {
               >
                 <Quote className="absolute top-4 right-4 w-10 h-10 text-blue-200/40 dark:text-cyan-200/20" aria-hidden="true" />
 
-                <div className="flex mb-4" aria-label={`${testimonial.rating} de 5 estrelas no Google`}>
+                <div className="flex mb-4">
+                  <span className="cns-sr-only">{testimonial.rating} de 5 estrelas no Google</span>
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" aria-hidden="true" />
                   ))}

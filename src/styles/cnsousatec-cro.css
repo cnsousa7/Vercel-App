@@ -1,6 +1,6 @@
 :root {
-  --cns-whatsapp: #128c7e;
-  --cns-whatsapp-dark: #075e54;
+  --cns-whatsapp: #15803d;
+  --cns-whatsapp-dark: #166534;
   --cns-ink: #0f172a;
   --cns-surface: #ffffff;
   --cns-border: rgba(15, 23, 42, 0.14);
@@ -40,13 +40,13 @@
   line-height: 1.1;
   text-align: center;
   text-decoration: none;
-  box-shadow: 0 0.5rem 1.25rem rgba(18, 140, 126, 0.2);
+  box-shadow: 0 0.5rem 1.25rem rgba(21, 128, 61, 0.2);
   transition: transform 160ms var(--cns-ease-out), background-color 160ms var(--cns-ease-out), box-shadow 160ms var(--cns-ease-out);
 }
 
 .cns-whatsapp-cta:hover {
   background: var(--cns-whatsapp-dark);
-  box-shadow: 0 0.75rem 1.5rem rgba(18, 140, 126, 0.28);
+  box-shadow: 0 0.75rem 1.5rem rgba(21, 128, 61, 0.28);
   transform: translateY(-2px);
 }
 
