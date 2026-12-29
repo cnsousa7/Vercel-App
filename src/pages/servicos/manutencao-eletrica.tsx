@@ -19,7 +19,7 @@ export default function ManutencaoEletrica() {
         canonical="https://www.cnsousatec.com.br/servicos/manutencao-eletrica"
       />
       <ServiceSchema 
-        name="Manutenção elétrica em Brasília e nas regiões do Distrito Federal"
+        name="Manutenção elétrica em Brasília - DF e em Águas Lindas - GO"
         serviceSlug="manutencao-eletrica"
         canonicalUrl="https://www.cnsousatec.com.br/servicos/manutencao-eletrica"
         description="Serviços elétricos e reparos em Brasília - DF e em Águas Lindas - GO."

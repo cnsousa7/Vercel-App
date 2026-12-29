@@ -64,7 +64,7 @@ export default function ManutencaoHidraulica() {
         canonical={canonical}
       />
       <ServiceSchema
-        name="Manutenção hidráulica em Brasília e nas regiões do Distrito Federal"
+        name="Manutenção hidráulica em Brasília - DF e em Águas Lindas - GO"
         serviceSlug="manutencao-hidraulica"
         canonicalUrl={canonical}
         description="Avaliação e manutenção de instalações hidráulicas em Brasília - DF e em Águas Lindas - GO."
