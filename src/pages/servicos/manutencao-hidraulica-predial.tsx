@@ -4,10 +4,10 @@ export default function ManutencaoHidraulicaPredialPage() {
   return (
     <HydraulicServiceLanding
       title="Manutenção hidráulica predial em Brasília e no DF | CNSOUSATEC"
-      description="Manutenção hidráulica predial para empresas, condomínios e edifícios em Brasília, nas regiões do Distrito Federal e em Águas Lindas de Goiás."
+      description="Manutenção hidráulica predial para empresas, condomínios e edifícios em Brasília - DF e em Águas Lindas - GO."
       canonical="https://www.cnsousatec.com.br/servicos/manutencao-hidraulica-predial"
-      heading="Manutenção hidráulica predial em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás"
-      intro="Avaliação de problemas e necessidades de manutenção em redes hidráulicas de empresas, condomínios e edifícios de Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás."
+      heading="Manutenção hidráulica predial em Brasília - DF e em Águas Lindas - GO"
+      intro="Avaliação de problemas e necessidades de manutenção em redes hidráulicas de empresas, condomínios e edifícios de Brasília - DF e em Águas Lindas - GO."
       services={[
         'Inspeção de vazamentos, registros e pontos de consumo',
         'Avaliação de baixa pressão, retorno de água e falhas de abastecimento',

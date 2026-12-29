@@ -15,16 +15,16 @@ export default function ManutencaoEletrica() {
     <>
       <SEO
         title="Manutenção elétrica em Brasília e no DF | CNSOUSATEC"
-        description="Manutenção elétrica para residências, comércios, condomínios e empresas em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás."
+        description="Manutenção elétrica para residências, comércios, condomínios e empresas em Brasília - DF e em Águas Lindas - GO."
         canonical="https://www.cnsousatec.com.br/servicos/manutencao-eletrica"
       />
       <ServiceSchema 
         name="Manutenção elétrica em Brasília e nas regiões do Distrito Federal"
         serviceSlug="manutencao-eletrica"
         canonicalUrl="https://www.cnsousatec.com.br/servicos/manutencao-eletrica"
-        description="Serviços elétricos e reparos em Brasília, nas regiões do Distrito Federal e em Águas Lindas de Goiás."
+        description="Serviços elétricos e reparos em Brasília - DF e em Águas Lindas - GO."
         serviceType="Manutenção elétrica"
-        areaServed={['Brasília', 'Distrito Federal', 'Águas Lindas de Goiás', ...regioesAdministrativasDf]}
+        areaServed={['Brasília', 'Distrito Federal', 'Águas Lindas - GO', ...regioesAdministrativasDf]}
       />
 
       <Header />
@@ -191,11 +191,11 @@ export default function ManutencaoEletrica() {
                 </p>
 
                 <h2 className="text-3xl font-bold mb-6 mt-12 text-gray-900 dark:text-white">
-                  Atendimento em Brasília, nas regiões do Distrito Federal e em Águas Lindas de Goiás
+                  Atendimento em Brasília - DF e em Águas Lindas - GO
                 </h2>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-                  A solicitação pode ser avaliada para Brasília, as 35 Regiões Administrativas do Distrito Federal e Águas Lindas de Goiás. Informe a cidade, a região e o tipo de imóvel para confirmar a disponibilidade.
+                  A solicitação pode ser avaliada para Brasília, as 35 Brasília - DF e Águas Lindas - GO. Informe a cidade, a região e o tipo de imóvel para confirmar a disponibilidade.
                 </p>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
@@ -211,7 +211,7 @@ export default function ManutencaoEletrica() {
                     },
                     {
                       question: 'A CNSOUSATEC atende residências, comércios e condomínios?',
-                      answer: 'Sim. A solicitação pode ser avaliada para residências, lojas, empresas, condomínios e prédios comerciais em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás.',
+                      answer: 'Sim. A solicitação pode ser avaliada para residências, lojas, empresas, condomínios e prédios comerciais em Brasília - DF e em Águas Lindas - GO.',
                     },
                     {
                       question: 'O que devo informar para solicitar uma avaliação elétrica?',

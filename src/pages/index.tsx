@@ -21,8 +21,8 @@ const conversionFaq = [
     answer: 'Sim. As solicitações podem ser avaliadas para residências, comércios, condomínios e empresas. Informe o tipo de imóvel e o problema no primeiro contato.',
   },
   {
-    question: 'A CNSOUSATEC atende em Águas Lindas de Goiás?',
-    answer: 'A empresa recebe solicitações de Águas Lindas de Goiás. Informe o bairro ou a localidade, o tipo de serviço e os detalhes do problema para confirmar a disponibilidade.',
+    question: 'A CNSOUSATEC atende em Águas Lindas - GO?',
+    answer: 'A empresa recebe solicitações de Águas Lindas - GO. Informe o bairro ou a localidade, o tipo de serviço e os detalhes do problema para confirmar a disponibilidade.',
   },
   {
     question: 'Como solicitar um orçamento?',
@@ -43,7 +43,7 @@ export default function Home() {
     <div className="min-h-screen">
       <SEO
         title="Manutenção em Brasília e Águas Lindas | CNSOUSATEC"
-        description="Manutenção elétrica, hidráulica e eletrônica em Brasília e Águas Lindas de Goiás. Atendimento para residências, comércios, condomínios e empresas."
+        description="Manutenção elétrica, hidráulica e eletrônica em Brasília e Águas Lindas - GO. Atendimento para residências, comércios, condomínios e empresas."
         canonical="https://www.cnsousatec.com.br/"
         ogImage="/CNSOUSATEC-logo-restored.png"
         ogImageAlt="Logo oficial da CNSOUSATEC"
@@ -86,10 +86,10 @@ export default function Home() {
                 Para residências, comércios, condomínios e empresas.
               </p>
               <h1 className="mb-6 text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
-                Manutenção elétrica, hidráulica e eletrônica em Brasília e Águas Lindas de Goiás.
+                Manutenção elétrica, hidráulica e eletrônica em Brasília e Águas Lindas - GO.
               </h1>
               <p className="mx-auto mb-10 max-w-3xl text-lg leading-relaxed text-slate-200 sm:text-xl md:text-2xl">
-                Atendimento especializado para residências, comércios, condomínios e empresas no Distrito Federal e em Águas Lindas de Goiás. Solicite uma avaliação e orçamento pelo WhatsApp.
+                Atendimento especializado para residências, comércios, condomínios e empresas no Distrito Federal e em Águas Lindas - GO. Solicite uma avaliação e orçamento pelo WhatsApp.
               </p>
               <div className="cns-hero__cta-row flex-col justify-center sm:flex-row">
                 <UrgentMaintenanceCta />
@@ -111,10 +111,10 @@ export default function Home() {
         <section className="bg-white py-16 transition-colors duration-300 dark:bg-gray-900 sm:py-20">
           <div className="container mx-auto max-w-4xl text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-5 text-gray-900 dark:text-white">
-              Manutenção para imóveis no Distrito Federal e em Águas Lindas de Goiás
+              Manutenção para imóveis no Distrito Federal e em Águas Lindas - GO
             </h2>
             <p className="text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-              A CNSOUSATEC recebe solicitações de serviços elétricos, hidráulicos e eletrônicos para residências, estabelecimentos comerciais, condomínios e empresas em Brasília, nas regiões do Distrito Federal e em Águas Lindas de Goiás. Informe sua localização e o problema para confirmar a disponibilidade e receber orientação sobre o próximo passo.
+              A CNSOUSATEC recebe solicitações de serviços elétricos, hidráulicos e eletrônicos para residências, estabelecimentos comerciais, condomínios e empresas em Brasília - DF e em Águas Lindas - GO. Informe sua localização e o problema para confirmar a disponibilidade e receber orientação sobre o próximo passo.
             </p>
           </div>
         </section>

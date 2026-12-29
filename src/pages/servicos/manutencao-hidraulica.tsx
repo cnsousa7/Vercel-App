@@ -60,16 +60,16 @@ export default function ManutencaoHidraulica() {
     <>
       <SEO
         title="Manutenção hidráulica em Brasília e no DF | CNSOUSATEC"
-        description="Manutenção hidráulica para residências, comércios, condomínios e empresas em Brasília, nas regiões do Distrito Federal e em Águas Lindas de Goiás. Fale pelo WhatsApp."
+        description="Manutenção hidráulica para residências, comércios, condomínios e empresas em Brasília - DF e em Águas Lindas - GO. Fale pelo WhatsApp."
         canonical={canonical}
       />
       <ServiceSchema
         name="Manutenção hidráulica em Brasília e nas regiões do Distrito Federal"
         serviceSlug="manutencao-hidraulica"
         canonicalUrl={canonical}
-        description="Avaliação e manutenção de instalações hidráulicas em Brasília, nas regiões do Distrito Federal e em Águas Lindas de Goiás."
+        description="Avaliação e manutenção de instalações hidráulicas em Brasília - DF e em Águas Lindas - GO."
         serviceType="Manutenção hidráulica"
-        areaServed={['Brasília - DF', 'Distrito Federal', 'Águas Lindas de Goiás']}
+        areaServed={['Brasília - DF', 'Distrito Federal', 'Águas Lindas - GO']}
       />
 
       <Header />
@@ -84,9 +84,9 @@ export default function ManutencaoHidraulica() {
               <div className="bg-cyan-500 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" aria-hidden="true">
                 <Droplet className="w-10 h-10" />
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">Manutenção hidráulica em Brasília, nas regiões do Distrito Federal e em Águas Lindas de Goiás</h1>
+              <h1 className="text-4xl md:text-5xl font-bold mb-6">Manutenção hidráulica em Brasília - DF e em Águas Lindas - GO</h1>
               <p className="text-xl text-cyan-100 mb-8">
-                Avaliação de vazamentos, pressão, registros, tubulações e outros problemas hidráulicos em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás, conforme as informações do imóvel e a disponibilidade da equipe.
+                Avaliação de vazamentos, pressão, registros, tubulações e outros problemas hidráulicos em Brasília - DF e em Águas Lindas - GO, conforme as informações do imóvel e a disponibilidade da equipe.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <CustomWhatsAppCta message={whatsappMessage} service="manutencao-hidraulica" placement="hydraulic_hub_hero">

@@ -7,7 +7,7 @@ const regionalServiceGroups = [
     title: 'Manutenção elétrica',
     links: [
       { name: 'Manutenção elétrica em Brasília', href: '/servicos/manutencao-eletrica' },
-      { name: 'Serviços elétricos em Águas Lindas de Goiás', href: '/servicos/manutencao-eletrica' },
+      { name: 'Serviços elétricos em Águas Lindas - GO', href: '/servicos/manutencao-eletrica' },
       { name: 'Instalações elétricas no Distrito Federal', href: '/servicos/manutencao-eletrica' },
     ],
   },
@@ -19,7 +19,7 @@ const regionalServiceGroups = [
       { name: 'Encanador no Guará', href: '/local/encanador-guara' },
       { name: 'Encanador em Águas Claras', href: '/local/encanador-aguas-claras' },
       { name: 'Encanador no Plano Piloto', href: '/local/encanador-plano-piloto' },
-      { name: 'Manutenção hidráulica em Águas Lindas de Goiás', href: '/servicos/manutencao-hidraulica' },
+      { name: 'Manutenção hidráulica em Águas Lindas - GO', href: '/servicos/manutencao-hidraulica' },
       { name: 'Caça-vazamentos', href: '/servicos/caca-vazamentos' },
       { name: 'Desentupimento', href: '/servicos/desentupimento' },
     ],
@@ -28,7 +28,7 @@ const regionalServiceGroups = [
     title: 'Manutenção eletrônica',
     links: [
       { name: 'Manutenção eletrônica em Brasília', href: '/servicos/manutencao-eletronica' },
-      { name: 'Manutenção eletrônica em Águas Lindas de Goiás', href: '/servicos/manutencao-eletronica' },
+      { name: 'Manutenção eletrônica em Águas Lindas - GO', href: '/servicos/manutencao-eletronica' },
     ],
   },
   {
@@ -36,7 +36,7 @@ const regionalServiceGroups = [
     links: [
       { name: 'Manutenção predial em Brasília', href: '/servicos/manutencao-hidraulica-predial' },
       { name: 'Manutenção predial no Distrito Federal', href: '/servicos/manutencao-hidraulica-predial' },
-      { name: 'Manutenção predial em Águas Lindas de Goiás', href: '/servicos/manutencao-hidraulica-predial' },
+      { name: 'Manutenção predial em Águas Lindas - GO', href: '/servicos/manutencao-hidraulica-predial' },
     ],
   },
 ];
@@ -119,7 +119,7 @@ export default function Footer() {
             <span className="cns-footer-regions-icon" aria-hidden="true"><ChevronDown className="w-5 h-5" /></span>
           </summary>
           <div className="max-w-6xl mx-auto">
-            <p className="text-center text-sm text-gray-600 dark:text-gray-400 mb-8">Encontre soluções em manutenção elétrica, hidráulica, eletrônica e predial em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás.</p>
+            <p className="text-center text-sm text-gray-600 dark:text-gray-400 mb-8">Encontre soluções em manutenção elétrica, hidráulica, eletrônica e predial em Brasília - DF e em Águas Lindas - GO.</p>
             <nav aria-label="Serviços por região de atendimento">
               <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
                 {regionalServiceGroups.map((group) => (
@@ -132,7 +132,7 @@ export default function Footer() {
                 ))}
               </div>
             </nav>
-            <p className="text-center text-xs text-gray-600 dark:text-gray-400 mt-10">Atendimento em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás, conforme a disponibilidade da equipe.</p>
+            <p className="text-center text-xs text-gray-600 dark:text-gray-400 mt-10">Atendimento em Brasília - DF e em Águas Lindas - GO, conforme a disponibilidade da equipe.</p>
           </div>
         </details>
 

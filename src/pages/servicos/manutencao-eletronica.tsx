@@ -15,16 +15,16 @@ export default function ManutencaoEletronica() {
     <>
       <SEO
         title="Manutenção Eletrônica em Brasília e no DF | CNSOUSATEC"
-        description="Manutenção eletrônica, reparo de placas, automação e sistemas de controle em Brasília, nas regiões do Distrito Federal e em Águas Lindas de Goiás."
+        description="Manutenção eletrônica, reparo de placas, automação e sistemas de controle em Brasília - DF e em Águas Lindas - GO."
         canonical="https://www.cnsousatec.com.br/servicos/manutencao-eletronica"
       />
       <ServiceSchema 
         name="Manutenção Eletrônica Brasília e Águas Lindas"
         serviceSlug="manutencao-eletronica"
         canonicalUrl="https://www.cnsousatec.com.br/servicos/manutencao-eletronica"
-        description="Conserto de placas eletrônicas e manutenção de equipamentos em Brasília, nas Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás."
+        description="Conserto de placas eletrônicas e manutenção de equipamentos em Brasília - DF e em Águas Lindas - GO."
         serviceType="Manutenção eletrônica"
-        areaServed={['Brasília', 'Distrito Federal', 'Águas Lindas de Goiás', ...regioesAdministrativasDf]}
+        areaServed={['Brasília', 'Distrito Federal', 'Águas Lindas - GO', ...regioesAdministrativasDf]}
       />
 
       <Header />
@@ -209,7 +209,7 @@ export default function ManutencaoEletronica() {
                 </h2>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-                  A Cnsousatec recebe solicitações em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás. Informe a localidade, o tipo de equipamento e a urgência para que a equipe confirme a possibilidade de atendimento.
+                  A Cnsousatec recebe solicitações em Brasília - DF e em Águas Lindas - GO. Informe a localidade, o tipo de equipamento e a urgência para que a equipe confirme a possibilidade de atendimento.
                 </p>
 
                 <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
@@ -225,7 +225,7 @@ export default function ManutencaoEletronica() {
                     },
                     {
                       question: 'A manutenção eletrônica atende empresas e indústrias?',
-                      answer: 'Sim. O atendimento pode ser avaliado para empresas, comércios, ambientes industriais e outros imóveis do Distrito Federal e de Águas Lindas de Goiás, conforme a disponibilidade da equipe.',
+                      answer: 'Sim. O atendimento pode ser avaliado para empresas, comércios, ambientes industriais e outros imóveis do Distrito Federal e de Águas Lindas - GO, conforme a disponibilidade da equipe.',
                     },
                     {
                       question: 'O que devo enviar no primeiro contato?',

@@ -36,12 +36,12 @@ const relatedPages = [
 const hydraulicServiceAreas = [
   'Brasília - DF',
   'Distrito Federal',
-  'Águas Lindas de Goiás',
+  'Águas Lindas - GO',
   ...regioesAdministrativasDf,
   ...localidadesAguasLindas,
 ];
 
-const hydraulicServiceAreasText = 'Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás';
+const hydraulicServiceAreasText = 'Brasília - DF e em Águas Lindas - GO';
 
 const ctaCopy: Record<string, { primary: string; secondary: string; phone: string }> = {
   encanador: {

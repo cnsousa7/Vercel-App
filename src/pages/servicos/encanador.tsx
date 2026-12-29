@@ -4,10 +4,10 @@ export default function EncanadorPage() {
   return (
     <HydraulicServiceLanding
       title="Encanador em Brasília e no DF | CNSOUSATEC"
-      description="Encanador para reparos hidráulicos em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás. Consulte a disponibilidade."
+      description="Encanador para reparos hidráulicos em Brasília - DF e em Águas Lindas - GO. Consulte a disponibilidade."
       canonical="https://www.cnsousatec.com.br/servicos/encanador"
-      heading="Encanador em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás"
-      intro="Orientação e atendimento para reparos hidráulicos em residências, comércios e condomínios de Brasília, nas 35 Regiões Administrativas do Distrito Federal e em Águas Lindas de Goiás, conforme a disponibilidade da equipe."
+      heading="Encanador em Brasília - DF e em Águas Lindas - GO"
+      intro="Orientação e atendimento para reparos hidráulicos em residências, comércios e condomínios de Brasília - DF e em Águas Lindas - GO, conforme a disponibilidade da equipe."
       services={[
         'Investigação de vazamentos aparentes e sinais de umidade',
         'Troca ou reparo de registros, torneiras, sifões e conexões',
@@ -24,7 +24,7 @@ export default function EncanadorPage() {
       whatsappMessage="Olá! Preciso de um encanador. Minha cidade ou região é: ____. O problema é: ____. Gostaria de verificar a disponibilidade e solicitar orientação."
       serviceKey="encanador"
       faqs={[
-        { question: 'Em quais regiões o atendimento pode ser solicitado?', answer: 'A solicitação pode ser avaliada para as Regiões Administrativas do Distrito Federal e para Águas Lindas de Goiás. Informe sua cidade, região ou bairro no primeiro contato para confirmar a possibilidade de atendimento.' },
+        { question: 'Em quais regiões o atendimento pode ser solicitado?', answer: 'A solicitação pode ser avaliada para as Regiões Administrativas do Distrito Federal e para Águas Lindas - GO. Informe sua cidade, região ou bairro no primeiro contato para confirmar a possibilidade de atendimento.' },
         { question: 'Que informações devo enviar?', answer: 'Informe o bairro, o ambiente afetado e os sinais do problema. Fotos podem ajudar na triagem quando for seguro enviá-las.' },
         { question: 'O orçamento é definido antes do atendimento?', answer: 'A equipe avalia as informações e confirma a disponibilidade. O escopo e o orçamento dependem do diagnóstico e devem ser confirmados para cada solicitação.' },
       ]}

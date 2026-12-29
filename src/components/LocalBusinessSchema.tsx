@@ -71,7 +71,7 @@ export default function LocalBusinessSchema({
       : [
         { '@type': 'AdministrativeArea', name: 'Distrito Federal' },
         ...regioesAdministrativasDf.map((name) => ({ '@type': 'AdministrativeArea', name })),
-        { '@type': 'City', name: 'Águas Lindas de Goiás' },
+        { '@type': 'City', name: 'Águas Lindas - GO' },
       ];
 
   const business: Record<string, unknown> = {
@@ -80,7 +80,7 @@ export default function LocalBusinessSchema({
     '@id': localBusinessId,
     name: displayName,
     alternateName: ['Cnsousatec', 'CNSOUSATEC Brasília', 'CNSOUSATEC Manutenção'],
-    description: description || 'Serviços especializados de manutenção elétrica, eletrônica e hidráulica em Brasília, nas regiões administrativas do Distrito Federal e em Águas Lindas de Goiás.',
+    description: description || 'Serviços especializados de manutenção elétrica, eletrônica e hidráulica em Brasília - DF e em Águas Lindas - GO.',
     url: canonicalUrl,
     telephone: `+${WHATSAPP_NUMBER}`,
     logo: logoUrl,
